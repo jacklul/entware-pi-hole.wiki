@@ -1,3 +1,4 @@
+The package was designed to build through [Github Actions](https://github.com/features/actions) but it can also be done manually:
 
 ```bash
 # Fetch repositories
