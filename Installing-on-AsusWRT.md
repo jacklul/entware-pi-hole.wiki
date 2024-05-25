@@ -24,7 +24,7 @@ Install Entware:
 
 Install Pi-hole package: https://github.com/jacklul/entware-pi-hole#installation
 
-In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set.
+In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS must be set in **WAN** page though!).
 
 Create `/jffs/scripts/dnsmasq.postconf`:
 
