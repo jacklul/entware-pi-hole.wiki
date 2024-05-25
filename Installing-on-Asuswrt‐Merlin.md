@@ -22,6 +22,9 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
   revServers = [
     "true,192.168.1.0/24,127.0.0.1#8053,lan"
   ]
+
+[webserver]
+  port = "5080,[::]:5080,5443s,[::]:5443s"
 ```
 
 Change `192.168.1.0/24` to match your LAN network.
