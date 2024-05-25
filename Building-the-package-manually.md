@@ -19,8 +19,9 @@ The package was designed to build through [Github Actions](https://github.com/fe
 ./scripts/test.sh FTL dev/FTL
 ./scripts/version.sh dev/FTL
 
-# Here you must compile FTL to dev/FTL/pihole-FTL
-# For instructions check the official repository
+# Compile FTL
+# For full instructions check the official repository
+./dev/FTL/build.sh
 
 # Build package files in ./build directory
 mkdir ./build
