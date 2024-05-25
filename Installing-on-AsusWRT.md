@@ -61,9 +61,14 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
 ```toml
 [dns]
   port = 5053
+  interface = "lo"
+  listeningMode = "BIND"
   revServers = [
     "true,192.168.1.0/24,127.0.0.1#53,lan"
   ]
+
+[webserver]
+  port = "5080,[::]:5080,5443s,[::]:5443s"
 
 [misc]
   dnsmasq_lines = [
