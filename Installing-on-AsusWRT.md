@@ -79,7 +79,7 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
 
 Change `192.168.1.0/24` to match your LAN network.
 
-(optional) Add 'pihole' user in `USB Application -> Servers Center -> Samba`, you will also need to install `sudo` package with `opkg install sudo`.
+(optional) Add 'pihole' user in `USB Application -> Servers Center -> Samba`, you will also need to install `sudo` package with **opkg**.
 
 Start everything up:
 
