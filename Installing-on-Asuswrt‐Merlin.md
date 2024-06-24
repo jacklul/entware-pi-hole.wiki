@@ -32,7 +32,7 @@ Change `192.168.1.0/24` to match your LAN network.
 (optional) Add 'pihole' user in `USB Application -> Servers Center -> Samba`, you will also need to install `sudo` package with **opkg**.  
 You could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` to do this.
 
-Set the router to be the only DNS server in `WAN -> DHCP Server`.
+In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).
 
 Restart services:
 
