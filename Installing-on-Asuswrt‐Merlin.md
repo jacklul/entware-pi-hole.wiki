@@ -1,6 +1,6 @@
 Entware install instructions: https://github.com/Entware/Entware/wiki/Install-on-Asuswrt-Merlin-firmware
 
-Install Pi-hole package: https://github.com/jacklul/entware-pi-hole?#installation
+Install Pi-hole package: https://github.com/jacklul/entware-pi-hole#installation
 
 Enable custom scripts by turning on `Enable JFFS custom scripts and configs` in **Administration -> System**.
 
