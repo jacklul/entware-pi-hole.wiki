@@ -26,6 +26,8 @@ Install Entware:
 
 Install Pi-hole package: https://github.com/jacklul/entware-pi-hole#installation
 
+_During the installation a random password will be generated for the web UI, you can change it with `pihole setpassword` command later._
+
 Create `/jffs/scripts/dnsmasq.postconf`:
 
 ```sh
