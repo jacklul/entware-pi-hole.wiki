@@ -1,5 +1,8 @@
 Entware install instructions: https://github.com/Entware/Entware/wiki/Install-on-Asuswrt-Merlin-firmware
 
+(optional) Add 'pihole' user in `USB Application -> Servers Center -> Samba`, you will need to install `sudo` package with **opkg** to make the daemon use the created user.  
+You could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` to do this.
+
 Install Pi-hole package: https://github.com/jacklul/entware-pi-hole#installation
 
 Enable custom scripts by turning on `Enable JFFS custom scripts and configs` in **Administration -> System**.
@@ -28,9 +31,6 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
 ```
 
 Change `192.168.1.0/24` to match your LAN network.
-
-(optional) Add 'pihole' user in `USB Application -> Servers Center -> Samba`, you will also need to install `sudo` package with **opkg**.  
-You could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` to do this.
 
 In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).
 
