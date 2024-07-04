@@ -14,6 +14,7 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 ```sh
 #!/bin/sh
 
+# Make firmware dnsmasq listen for DNS on non-default port (we need it for for reverse lookups)
 ! grep -q "port=8053" "$1" && sed "/interface=/{n;s/^/port=8053\n/}" -i "$1"
 ```
 
