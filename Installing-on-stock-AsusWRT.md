@@ -47,11 +47,11 @@ sed -e '/^dnssec/ s/^/#/' -i "$1"
 sed -e '/^server=/ s/^/#/' -i "$1"
 
 # define server to forward queries to
-sed "/servers-file/{n;s/^/server=127.0.0.1#5053\n/}" -i "$1"
+sed "/^servers-file/{n;s/^/server=127.0.0.1#5053\n/}" -i "$1"
 
 # prevent the router from forwarding reverse lookups further
-! grep -q "bogus-priv" "$1" && sed "/^server=/{n;s/^/bogus-priv\n/}" -i "$1"
-! grep -q "domain-needed" "$1" && sed "/^server=/{n;s/^/domain-needed\n/}" -i "$1"
+! grep -q "^bogus-priv" "$1" && sed "/^server=/{n;s/^/bogus-priv\n/}" -i "$1"
+! grep -q "^domain-needed" "$1" && sed "/^server=/{n;s/^/domain-needed\n/}" -i "$1"
 
 # forward origin IP and MAC address
 sed "/^server=/{n;s/^/add-subnet=32,128\n/}" -i "$1"
