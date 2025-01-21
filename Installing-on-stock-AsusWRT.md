@@ -30,7 +30,7 @@ _During the installation a random password will be generated for the web UI, you
 
 Create `/jffs/scripts/dnsmasq.postconf`:
 
-```sh
+```bash
 #!/usr/bin/env bash
 # This scripts requires bash due to usage of sed with '\n' character
 
