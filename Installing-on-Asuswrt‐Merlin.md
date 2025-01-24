@@ -36,6 +36,19 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
 
 Change `192.168.1.0/24` to match your LAN network and `lan` to match your LAN domain name.
 
+It is also recommended to disable Pi-hole's NTP features to avoid it from interfering with firmware's time sync:
+
+```toml
+[ntp.ipv4]
+  active = false
+
+[ntp.ipv6]
+  active = false
+
+[ntp.sync]
+  active = false
+```
+
 In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).
 
 Restart services:
