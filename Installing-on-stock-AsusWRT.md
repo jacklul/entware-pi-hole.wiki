@@ -33,7 +33,7 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 
 ```bash
 #!/usr/bin/env bash
-# This scripts requires bash due to usage of sed with '\n' character
+# This script requires bash due to usage of sed with '\n' character
 
 # ignore firmware defined servers
 sed -e '/^resolv-file=/ s/^/#/' -i "$1"
