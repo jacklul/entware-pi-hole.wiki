@@ -22,7 +22,7 @@ Install Entware:
 # replace sda with the actual mounted storage name
 ```
 
-(optional but recommended for security)
+(optional but recommended for security)  
 Add 'pihole' user in `USB Application -> Servers Center -> Samba`, you will need to install `sudo` package with **opkg** to make the daemon use the created user.
 
 Install Pi-hole package: https://github.com/jacklul/entware-pi-hole#installation
