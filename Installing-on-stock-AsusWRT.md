@@ -82,7 +82,7 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
 
 Change `192.168.1.0/24` to match your LAN network and `lan` to match your LAN domain name.
 
-It is also recommended to disable Pi-hole's NTP feature to avoid it from interfering with firmware's time sync:
+It is also recommended to disable Pi-hole's NTP feature to prevent it from interfering with firmware time sync:
 
 ```toml
 [ntp.ipv4]
