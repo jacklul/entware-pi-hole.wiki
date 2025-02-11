@@ -19,7 +19,7 @@ Install **Entware**:
 
 ```sh
 /jffs/scripts/entware.sh install /tmp/mnt/sda
-# replace with the actual path to mounted storage
+# replace /tmp/mnt/sda with the actual path to mounted storage!
 ```
 
 Optional but recommended for security:  
