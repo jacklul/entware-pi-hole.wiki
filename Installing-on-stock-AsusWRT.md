@@ -104,7 +104,7 @@ Start everything up:
 /jffs/scripts/hotplug-event.sh start
 /jffs/scripts/service-event.sh start
 /jffs/scripts/custom-configs.sh start
-/opt/etc/init.d/S55pihole-FTL start
+/opt/etc/init.d/S65pihole-FTL start
 service restart_dnsmasq
 /jffs/scripts/custom-configs.sh run
 ```
