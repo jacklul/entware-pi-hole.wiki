@@ -2,7 +2,7 @@ Install **Entware**: https://github.com/Entware/Entware/wiki/Install-on-Asuswrt-
 
 Optional but recommended for security:  
 Add `pihole` user in **USB Application -> Servers Center -> Samba**.  
-You could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` to add the user and group.
+_You could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` to do this._
 
 Install **Pi-hole** package: https://github.com/jacklul/entware-pi-hole#installation
 
