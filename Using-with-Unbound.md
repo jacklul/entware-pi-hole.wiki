@@ -11,8 +11,8 @@ Create new `/opt/etc/unbound/unbound.conf`:
 
 ```conf
 server:
-	verbosity: 8
-	logfile: "/opt/var/log/unbound.log"
+	#verbosity: 1
+	#logfile: "/opt/var/log/unbound.log"
 
 	pidfile: "/opt/var/run/unbound.pid"
 
