@@ -56,7 +56,7 @@ Restart services:
 
 ```sh
 service restart_dnsmasq
-/opt/etc/init.d/S55pihole-FTL restart
+/opt/etc/init.d/S65pihole-FTL restart
 ```
 
 Access **Pi-hole**'s web UI at `asusrouter.com:5080` or `asusrouter.com:5443`.
