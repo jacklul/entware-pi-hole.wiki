@@ -23,7 +23,7 @@ Install **Entware**:
 ```
 
 Optional but recommended for security:  
-Add `pihole` user in **USB Application -> Servers Center -> Samba**, then install  `sudo` package - `opkg install sudo`.
+Add `pihole` user in **USB Application -> Servers Center -> Samba**.
 
 Install **Pi-hole** package: https://github.com/jacklul/entware-pi-hole#installation
 
