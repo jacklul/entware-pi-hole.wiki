@@ -2,7 +2,7 @@ Install **Unbound** - `opkg install unbound-daemon`.
 
 Optional but recommended for security:  
 Add `unbound` user in **USB Application -> Servers Center -> Samba**.  
-_On **Asuswrt-Merlin** you could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` scripts to do this._  
+_On **Asuswrt-Merlin** you could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` to do this._  
 You will also need to change the owner of `/opt/var/lib/unbound` directory - `chown unbound:unbound /opt/var/lib/unbound`.
 
 Rename `/opt/etc/unbound/unbound.conf` into `/opt/etc/unbound/unbound.conf.bak`, just in case.
