@@ -1,10 +1,10 @@
-Entware install instructions: https://github.com/Entware/Entware/wiki/Install-on-Asuswrt-Merlin-firmware
+Install **Entware**: https://github.com/Entware/Entware/wiki/Install-on-Asuswrt-Merlin-firmware
 
 Optional but recommended for security:  
-Add 'pihole' user in `USB Application -> Servers Center -> Samba`, you will need to install `sudo` package with **opkg** to make the daemon use the created user.  
-You could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` to do this.
+Add `pihole` user in **USB Application -> Servers Center -> Samba**, then install  `sudo` package - `opkg install sudo`.  
+You could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` to add the user and group.
 
-Install Pi-hole package: https://github.com/jacklul/entware-pi-hole#installation
+Install **Pi-hole** package: https://github.com/jacklul/entware-pi-hole#installation
 
 _During the installation a random password will be generated for the web UI, you can change it with `pihole setpassword` command later._
 
@@ -37,7 +37,7 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
 
 Change `192.168.1.0/24` to match your LAN network and `lan` to match your LAN domain name.
 
-It is also recommended to disable Pi-hole's NTP feature to prevent it from interfering with firmware time sync:
+It is also recommended to disable NTP feature to prevent it from interfering with firmware time sync:
 
 ```toml
 [ntp.ipv4]
@@ -59,4 +59,4 @@ service restart_dnsmasq
 /opt/etc/init.d/S55pihole-FTL restart
 ```
 
-Access Pi-hole's web UI at `asusrouter.com:5080` or `asusrouter.com:5443`.
+Access **Pi-hole**'s web UI at `asusrouter.com:5080` or `asusrouter.com:5443`.
