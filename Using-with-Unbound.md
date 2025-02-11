@@ -2,7 +2,8 @@ Install **Unbound** - `opkg install unbound-daemon`.
 
 Optional but recommended for security:  
 Add `unbound` user in **USB Application -> Servers Center -> Samba**.  
-_On **Asuswrt-Merlin** you could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` scripts to do this._
+_On **Asuswrt-Merlin** you could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` scripts to do this._  
+You will also need to change the owner of `/opt/var/lib/unbound` directory - `chown unbound:unbound /opt/var/lib/unbound`.
 
 Rename `/opt/etc/unbound/unbound.conf` into `/opt/etc/unbound/unbound.conf.bak`, just in case.
 
@@ -10,11 +11,12 @@ Create new `/opt/etc/unbound/unbound.conf`:
 
 ```conf
 server:
-	#verbosity: 1
-	#logfile: "/opt/var/log/unbound.log"
+	verbosity: 8
+	logfile: "/opt/var/log/unbound.log"
 
 	pidfile: "/opt/var/run/unbound.pid"
 
+	# chown unbound:unbound /opt/var/lib/unbound
 	username: "unbound"
 	directory: "/opt/var/lib/unbound"
 	chroot: "/opt/var/lib/unbound"
@@ -38,9 +40,16 @@ server:
 	cache-min-ttl: 60
 	cache-max-ttl: 86400
 
-	auto-trust-anchor-file: "/opt/etc/unbound/root.key"
+	# To enable DNSSEC uncomment the following lines and run:
+	#  install -m 644 /opt/etc/unbound/root.key /opt/var/lib/unbound/root.key
+	#  chown unbound:unbound /opt/var/lib/unbound/root.key
+	#module-config: "validator iterator"
+	#auto-trust-anchor-file: "/opt/var/lib/unbound/root.key"
 
-	# wget https://www.internic.net/domain/named.cache -O /opt/var/lib/unbound/root.hints
+	# To use external root hints file uncomment the following line and run:
+	#  wget https://www.internic.net/domain/named.cache -O /opt/var/lib/unbound/root.hints
+	#  chmod 644 /opt/var/lib/unbound/root.hints
+	#  chown unbound:unbound /opt/var/lib/unbound/root.hints
 	#root-hints: "/opt/var/lib/unbound/root.hints"
 
 	harden-short-bufsize: yes
