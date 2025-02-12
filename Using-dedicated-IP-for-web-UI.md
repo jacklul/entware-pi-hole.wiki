@@ -38,8 +38,6 @@ Update `/opt/etc/pihole/pihole.toml`:
     [dns.reply.host]
       force4 = true
       IPv4 = "192.168.1.254"
-      force6 = false
-      IPv6 = ""
 
 [webserver]
   port = "192.168.1.254:5080,192.168.1.254:5443s"
