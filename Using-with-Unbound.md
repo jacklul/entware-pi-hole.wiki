@@ -13,6 +13,7 @@ Create new `/opt/etc/unbound/unbound.conf`:
 server:
 	#verbosity: 1
 	#logfile: "/opt/var/log/unbound.log"
+	use-syslog: yes
 
 	pidfile: "/opt/var/run/unbound.pid"
 
@@ -66,10 +67,10 @@ server:
 	deny-any: yes
 	minimal-responses: yes
 
-	log-queries: no
-	log-replies: no
-	log-local-actions: no
-	log-servfail: yes
+	#log-queries: yes
+	#log-replies: yes
+	#log-local-actions: yes
+	#log-servfail: yes
 
 	private-address: 192.168.0.0/16
 	private-address: 169.254.0.0/16
