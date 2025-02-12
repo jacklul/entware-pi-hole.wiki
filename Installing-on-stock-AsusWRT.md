@@ -44,6 +44,7 @@ sed -e '/^stop-dns-rebind/ s/^/#/' -i "$1"
 
 # let Pi-hole handle DNSSEC if needed
 sed -e '/^dnssec/ s/^/#/' -i "$1"
+sed -e '/^trust-anchor/ s/^/#/' -i "$1"
 
 # comment existing server= entries
 sed -e '/^server=/ s/^/#/' -i "$1"
