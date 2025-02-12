@@ -33,6 +33,14 @@ On **Asuswrt-Merlin** you can probably run `ip addr add ...` command inside `/jf
 Update `/opt/etc/pihole/pihole.toml`:
 
 ```toml
+[dns]
+  [dns.specialDomains]
+    [dns.reply.host]
+      force4 = true
+      IPv4 = "192.168.1.254"
+      force6 = false
+      IPv6 = ""
+
 [webserver]
   port = "192.168.1.254:5080,192.168.1.254:5443s"
 ```
