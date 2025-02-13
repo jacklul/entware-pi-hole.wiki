@@ -27,8 +27,11 @@ case "$1" in
     ;;
 esac
 ```
-Replace `br0` with the main bridge interface that handles LAN in your device.  
-On **Asuswrt-Merlin** you can probably run `ip addr add ...` command inside `/jffs/scripts/services-start` script instead of **Entware** service.
+Replace `br0` with the main bridge interface that handles LAN in your device.
+
+On **Asus** routers you can replace **Entware** service above with:
+- on **stock firmware** - you can use `extra-ip.sh` script from [jacklul/asuswrt-script](https://github.com/jacklul/asuswrt-scripts) repository
+- on **Asuswrt-Merlin** - you can use `/jffs/scripts/services-start` script to run `ip addr add ...` command
 
 Update `/opt/etc/pihole/pihole.toml`:
 
