@@ -1,4 +1,4 @@
-This method utilizes scripts from [jacklul/asuswrt-script](https://github.com/jacklul/asuswrt-scripts) repository.  
+This method utilizes scripts from [jacklul/asuswrt-scripts](https://github.com/jacklul/asuswrt-scripts) repository.  
 
 Install main startup script: https://github.com/jacklul/asuswrt-scripts#installation   
 Read the warning carefully and apply [mentioned workaround](https://github.com/jacklul/asuswrt-scripts/tree/master/asusware-usbmount) when needed.
