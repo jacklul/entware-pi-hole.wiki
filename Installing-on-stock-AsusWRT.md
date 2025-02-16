@@ -35,31 +35,36 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 #!/usr/bin/env bash
 # This script requires bash due to usage of sed with '\n' character
 
-# ignore firmware defined servers
+# Ignore firmware defined servers
 sed -e '/^resolv-file=/ s/^/#/' -i "$1"
 sed -e '/^servers-file=/ s/^/#/' -i "$1"
 
 # Pi-hole's Local DNS won't work with this option
 sed -e '/^stop-dns-rebind/ s/^/#/' -i "$1"
 
-# let Pi-hole handle DNSSEC if needed
+# Let Pi-hole handle DNSSEC if needed
 sed -e '/^dnssec/ s/^/#/' -i "$1"
 sed -e '/^trust-anchor/ s/^/#/' -i "$1"
 sed -e '/^proxy-dnssec/ s/^/#/' -i "$1"
 
-# comment existing server= entries
+# Comment existing server= entries
 sed -e '/^server=/ s/^/#/' -i "$1"
 
-# define server to forward queries to
+# Define server to forward queries to
 sed "/^user=/{n;s/^/server=127.0.0.1#5053\n/}" -i "$1"
 
-# prevent the router from forwarding local lookups further
+# Prevent the router from forwarding local lookups further
 ! grep -q "^bogus-priv" "$1" && sed "/^server=/{n;s/^/bogus-priv\n/}" -i "$1"
 ! grep -q "^domain-needed" "$1" && sed "/^server=/{n;s/^/domain-needed\n/}" -i "$1"
 
-# forward origin IP and MAC address
+# Forward origin IP and MAC address
 sed "/^server=/{n;s/^/add-subnet=32,128\n/}" -i "$1"
 sed "/^server=/{n;s/^/add-mac=text\n/}" -i "$1"
+
+# Make sure system uses Pi-hole for DNS requests
+if ! grep -q "^nameserver 127.0.0.1" /tmp/resolv.conf; then
+    sed -i '1i nameserver 127.0.0.1' /tmp/resolv.conf
+fi
 ```
 
 Edit `/opt/etc/pihole/pihole.toml` and modify:
