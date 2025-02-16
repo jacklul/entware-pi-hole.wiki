@@ -62,8 +62,8 @@ sed "/^server=/{n;s/^/add-subnet=32,128\n/}" -i "$1"
 sed "/^server=/{n;s/^/add-mac=text\n/}" -i "$1"
 
 # Make sure system uses Pi-hole for DNS requests
-if ! grep -q "^nameserver 127.0.0.1" /tmp/resolv.conf; then
-    sed -i '1i nameserver 127.0.0.1' /tmp/resolv.conf
+if ! head -n 1 /tmp/resolv.conf | grep -q "^nameserver 127.0.0.1"; then
+    sed '1i nameserver 127.0.0.1' -i /tmp/resolv.conf
 fi
 ```
 
