@@ -18,6 +18,11 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 
 # Make firmware dnsmasq listen for DNS on non-default port (we need it for for reverse lookups)
 ! grep -q "port=8053" "$1" && sed "/^user=/{n;s/^/port=8053\n/}" -i "$1"
+
+# Make sure system uses Pi-hole for DNS requests
+if ! grep -q "^nameserver 127.0.0.1" /tmp/resolv.conf; then
+    sed -i '1i nameserver 127.0.0.1' /tmp/resolv.conf
+fi
 ```
 
 Edit `/opt/etc/pihole/pihole.toml` and modify:
