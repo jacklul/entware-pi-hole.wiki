@@ -51,7 +51,7 @@ sed -e '/^proxy-dnssec/ s/^/#/' -i "$1"
 sed -e '/^server=/ s/^/#/' -i "$1"
 
 # define server to forward queries to
-sed "/^servers-file/{n;s/^/server=127.0.0.1#5053\n/}" -i "$1"
+sed "/^user=/{n;s/^/server=127.0.0.1#5053\n/}" -i "$1"
 
 # prevent the router from forwarding local lookups further
 ! grep -q "^bogus-priv" "$1" && sed "/^server=/{n;s/^/bogus-priv\n/}" -i "$1"
