@@ -31,7 +31,7 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
 [dns]
   port = 53
   interface = "br0"
-  listeningMode = "LOCAL"
+  listeningMode = "BIND"
   revServers = [
     "true,192.168.1.0/24,127.0.0.1#8053,lan"
   ]
