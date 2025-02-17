@@ -59,8 +59,8 @@ sed "/^user=/{n;s/^/server=127.0.0.1#5053\n/}" -i "$1"
 ! grep -q "^domain-needed" "$1" && sed "/^server=/{n;s/^/domain-needed\n/}" -i "$1"
 
 # Forward origin IP and MAC address
-grep -q "\"strip-subnet\"" /opt/etc/pihole/pihole.toml && sed "/^server=/{n;s/^/add-subnet=32,128\n/}" -i "$1"
-grep -q "\"strip-mac\"" /opt/etc/pihole/pihole.toml && sed "/^server=/{n;s/^/add-mac=text\n/}" -i "$1"
+sed "/^server=/{n;s/^/add-subnet=32,128\n/}" -i "$1"
+sed "/^server=/{n;s/^/add-mac=text\n/}" -i "$1"
 
 # Make sure system uses Pi-hole for DNS requests
 if ! head -n 1 /tmp/resolv.conf | grep -q "^nameserver 127.0.0.1"; then
