@@ -43,7 +43,8 @@ Update `/opt/etc/pihole/pihole.toml`:
       IPv4 = "192.168.1.254"
 
 [webserver]
-  port = "192.168.1.254:5080,192.168.1.254:5443s"
+  port = "127.0.0.1:5080,192.168.1.254:5080,192.168.1.254:5443s"
+  # 127.0.0.1:5080 is required for some operations in 'pihole' command to not fail
 ```
 
 In both files replace `192.168.1.254` with the address you wish to use, it should be within range of your LAN network.
