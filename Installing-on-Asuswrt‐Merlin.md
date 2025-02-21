@@ -17,7 +17,7 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 # This script requires bash due to usage of sed with '\n' character
 
 # Make firmware dnsmasq listen for DNS on non-default port (we need it for for reverse lookups)
-if ! grep -q "port=8053" "$1"; then
+if ! grep -q "^port=8053" "$1"; then
     sed '/^port=/ s/^/#/' -i "$1"
     sed "/^user=/{n;s/^/port=8053\n/}" -i "$1"
 fi
