@@ -36,20 +36,20 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 # This script requires bash due to usage of sed with '\n' character
 
 # Ignore firmware defined servers
-sed -e '/^resolv-file=/ s/^/#/' -i "$1"
-sed -e '/^servers-file=/ s/^/#/' -i "$1"
-sed -e '/^server=/ s/^/#/' -i "$1"
+sed '/^resolv-file=/ s/^/#/' -i "$1"
+sed '/^servers-file=/ s/^/#/' -i "$1"
+sed '/^server=/ s/^/#/' -i "$1"
 
 # Pi-hole's Local DNS feature won't work with this option
-sed -e '/^stop-dns-rebind/ s/^/#/' -i "$1"
+sed '/^stop-dns-rebind/ s/^/#/' -i "$1"
 
 # Let Pi-hole handle DNSSEC if needed
-sed -e '/^dnssec/ s/^/#/' -i "$1"
-sed -e '/^trust-anchor/ s/^/#/' -i "$1"
-sed -e '/^proxy-dnssec/ s/^/#/' -i "$1"
+sed '/^dnssec/ s/^/#/' -i "$1"
+sed '/^trust-anchor/ s/^/#/' -i "$1"
+sed '/^proxy-dnssec/ s/^/#/' -i "$1"
 
 # Let Pi-hole handle caching
-sed -e '/^cache-size=/ s/^/#/' -i "$1"
+sed '/^cache-size=/ s/^/#/' -i "$1"
 
 # Define server to forward queries to
 sed "/^user=/{n;s/^/server=127.0.0.1#5053\n/}" -i "$1"
