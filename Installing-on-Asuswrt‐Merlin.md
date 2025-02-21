@@ -40,9 +40,10 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
     "true,192.168.1.0/24,127.0.0.1#8053,lan"
   ]
 
-  hosts = [
-    "192.168.1.1 www.asusrouter.com"
-  ]
+# this usually is not required as /etc/hosts should already have this
+#  hosts = [
+#    "192.168.1.1 www.asusrouter.com"
+#  ]
 
 [webserver]
   port = "5080,[::]:5080,5443s,[::]:5443s"
