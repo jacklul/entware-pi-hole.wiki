@@ -2,7 +2,7 @@ The package was designed to build through [Github Actions](https://github.com/fe
 
 ```bash
 # Fetch repositories
-./scripts/dev.sh development-v6
+./scripts/dev.sh development # ...or master / other branch
 
 # Prepare pi-hole/pi-hole
 ./scripts/patch.sh core dev/core
@@ -31,5 +31,5 @@ mkdir ./build
 # (you will need sudo access to set ownership of files to uid/gid 0)
 ./scripts/ipk.sh ./build dev armv7-3.2
 
-# the package will be saved at the root of this repository
+# the package will be saved at the root of the repository
 ```
