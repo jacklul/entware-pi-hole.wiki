@@ -37,11 +37,15 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
     "true,192.168.1.0/24,127.0.0.1#8053,lan"
   ]
 
+  hosts = [
+    "192.168.1.1 www.asusrouter.com"
+  ]
+
 [webserver]
   port = "5080,[::]:5080,5443s,[::]:5443s"
 ```
 
-Change `192.168.1.0/24` to match your LAN network and `lan` to match your LAN domain name.
+Change `192.168.1.0/24` to match your LAN network, `lan` to match your LAN domain name and `192.168.1.1` to match your router's LAN IP address.
 
 It is also recommended to disable NTP feature to prevent it from interfering with firmware time sync:
 
