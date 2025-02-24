@@ -13,8 +13,8 @@ Enable custom scripts by turning on `Enable JFFS custom scripts and configs` in 
 Create `/jffs/scripts/dnsmasq.postconf`:
 
 ```bash
-#!/usr/bin/env bash
-# This script requires bash due to usage of sed with '\n' character
+#!/bin/sh
+# If sed command with '\n' in it fails try changing shebang to '/usr/bin/env bash'
 
 # Make firmware dnsmasq listen for DNS on non-default port (we need it for for reverse lookups)
 if ! grep -q "^port=8053" "$1"; then
