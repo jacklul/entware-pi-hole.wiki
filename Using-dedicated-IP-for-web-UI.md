@@ -8,7 +8,6 @@ Create new service in `/opt/etc/init.d/S05extra-ip`:
 ADDRESS=192.168.1.254/24
 INTERFACE=br0
 ENABLED=yes
-PATH=/opt/sbin:/opt/bin:/opt/usr/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 case "$1" in
     start|restart)
