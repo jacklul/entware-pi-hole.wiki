@@ -27,7 +27,7 @@ sed '/^cache-size=/ s/^/#/' -i "$1"
 
 # Make sure system uses Pi-hole for DNS requests
 if ! head -n 1 /tmp/resolv.conf | grep -q "^nameserver 127.0.0.1"; then
-    sed '/127.0.1.1/d' -i /tmp/resolv.conf
+    sed '/127.0.0.1/d' -i /tmp/resolv.conf
     sed '1i nameserver 127.0.0.1' -i /tmp/resolv.conf
 fi
 ```
