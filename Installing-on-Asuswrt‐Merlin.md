@@ -14,12 +14,11 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 
 ```bash
 #!/bin/sh
-# If sed command with '\n' in it fails try changing shebang to '/usr/bin/env bash'
 
 # Make firmware dnsmasq listen for DNS on non-default port (we need it for the reverse lookups)
 if ! grep -q "^port=8053" "$1"; then
     sed '/^port=/ s/^/#/' -i "$1"
-    sed "/^user=/{n;s/^/port=8053\n/}" -i "$1"
+    sed "/^user=/a port=8053" -i "$1"
 fi
 
 # Let Pi-hole handle caching
