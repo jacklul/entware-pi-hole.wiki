@@ -52,15 +52,15 @@ sed '/^proxy-dnssec/ s/^/#/' -i "$1"
 sed '/^cache-size=/ s/^/#/' -i "$1"
 
 # Define server to forward queries to
-sed "/^user=/{n;s/^/server=127.0.0.1#5053\n/}" -i "$1"
+sed "/^user=/a server=127.0.0.1#5053" -i "$1"
 
 # Prevent the router from forwarding local lookups further
-! grep -q "^bogus-priv" "$1" && sed "/^server=/{n;s/^/bogus-priv\n/}" -i "$1"
-! grep -q "^domain-needed" "$1" && sed "/^server=/{n;s/^/domain-needed\n/}" -i "$1"
+! grep -q "^bogus-priv" "$1" && sed "/^server=/a bogus-priv" -i "$1"
+! grep -q "^domain-needed" "$1" && sed "/^server=/a domain-needed" -i "$1"
 
 # Forward origin IP and MAC address
-sed "/^server=/{n;s/^/add-subnet=32,128\n/}" -i "$1"
-sed "/^server=/{n;s/^/add-mac=text\n/}" -i "$1"
+sed "/^server=/a add-subnet=32,128" -i "$1"
+sed "/^server=/a add-mac=text" -i "$1"
 
 # Make sure system uses Pi-hole for DNS requests
 if ! head -n 1 /tmp/resolv.conf | grep -q "^nameserver 127.0.0.1"; then
