@@ -33,7 +33,6 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 
 ```bash
 #!/bin/sh
-# If sed command with '\n' in it fails try changing shebang to '/usr/bin/env bash'
 
 # Ignore firmware defined servers
 sed '/^resolv-file=/ s/^/#/' -i "$1"
