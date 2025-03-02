@@ -24,10 +24,10 @@ server:
 
 	num-threads: 1
 
-	interface: 127.0.2.1
+	interface: 127.0.0.1
 	access-control: 127.0.0.1/32 allow
 
-	port: 53
+	port: 5335
 
 	do-ip4: yes
 	do-ip6: yes
@@ -106,7 +106,7 @@ Modify `/opt/etc/pihole/pihole.toml`:
 ```toml
 [dns]
   upstreams = [
-    "127.0.2.1#53"
+    "127.0.0.1#5335"
   ]
 ```
 
