@@ -17,7 +17,7 @@ server:
 
 	pidfile: "/opt/var/run/unbound.pid"
 
-	# chown unbound:unbound /opt/var/lib/unbound
+	# chown -R unbound:unbound /opt/var/lib/unbound
 	username: "unbound"
 	directory: "/opt/var/lib/unbound"
 	chroot: "/opt/var/lib/unbound"
