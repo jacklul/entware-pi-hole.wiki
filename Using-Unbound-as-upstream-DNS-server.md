@@ -96,7 +96,6 @@ Create `/opt/var/lib/unbound` and set correct permissions:
 mkdir -p /opt/var/lib/unbound
 chown -R 0:nobody /opt/var/lib/unbound
 chmod 775 /opt/var/lib/unbound
-chmod 664 /opt/var/lib/unbound/*
 ```
 
 Start **Unbound** service - `/opt/etc/init.d/S61unbound start`.
