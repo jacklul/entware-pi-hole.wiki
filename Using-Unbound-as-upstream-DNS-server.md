@@ -1,12 +1,5 @@
 Install **Unbound** - `opkg install unbound-daemon`.
 
-Optional but recommended for security:  
-Add `unbound` user in **USB Application -> Servers Center -> Samba**.  
-_On **Asuswrt-Merlin** you could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` to do this._  
-You will also need to change the owner of `/opt/var/lib/unbound` directory - `chown unbound:unbound /opt/var/lib/unbound`.
-
-Rename `/opt/etc/unbound/unbound.conf` into `/opt/etc/unbound/unbound.conf.bak`, just in case.
-
 Create new `/opt/etc/unbound/unbound.conf`:
 
 ```conf
@@ -17,8 +10,8 @@ server:
 
 	pidfile: "/opt/var/run/unbound.pid"
 
-	# chown -R unbound:unbound /opt/var/lib/unbound
-	username: "unbound"
+	# chown -R 0:nobody /opt/var/lib/unbound && chmod 775 /opt/var/lib/unbound
+	username: "nobody"
 	directory: "/opt/var/lib/unbound"
 	chroot: "/opt/var/lib/unbound"
 
@@ -42,15 +35,15 @@ server:
 	cache-max-ttl: 86400
 
 	# To enable DNSSEC uncomment the following lines and run:
-	#  install -m 644 /opt/etc/unbound/root.key /opt/var/lib/unbound/root.key
-	#  chown unbound:unbound /opt/var/lib/unbound/root.key
+	#  install -m 664 /opt/etc/unbound/root.key /opt/var/lib/unbound/root.key
+	#  chown 0:nobody/opt/var/lib/unbound/root.key
 	#module-config: "validator iterator"
 	#auto-trust-anchor-file: "/opt/var/lib/unbound/root.key"
 
 	# To use external root hints file uncomment the following line and run:
 	#  wget https://www.internic.net/domain/named.cache -O /opt/var/lib/unbound/root.hints
-	#  chmod 644 /opt/var/lib/unbound/root.hints
-	#  chown unbound:unbound /opt/var/lib/unbound/root.hints
+	#  chmod 664 /opt/var/lib/unbound/root.hints
+	#  chown 0:nobody /opt/var/lib/unbound/root.hints
 	#root-hints: "/opt/var/lib/unbound/root.hints"
 
 	harden-short-bufsize: yes
@@ -97,7 +90,14 @@ server:
 	target-fetch-policy: "2 1 0 0 0 0"
 ```
 
-If you decided to not create `unbound` user then you will have to comment the line containing `username: "unbound"`, otherwise the service won't start.
+Create `/opt/var/lib/unbound` and set correct permissions:
+
+```bash
+mkdir -p /opt/var/lib/unbound
+chown -R 0:nobody /opt/var/lib/unbound
+chmod 775 /opt/var/lib/unbound
+chmod 664 /opt/var/lib/unbound/*
+```
 
 Start **Unbound** service - `/opt/etc/init.d/S61unbound start`.
 
