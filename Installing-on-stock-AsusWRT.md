@@ -107,6 +107,18 @@ It is also recommended to disable NTP feature to prevent it from interfering wit
 
 In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).
 
+**Warning**: If you intend to add domains to Pi-hole's Local DNS that include your LAN domain name, be aware that **Dnsmasq** will not forward queries for those domains.  
+You can add the following to `/jffs/scripts/dnsmasq.postconf` script to parse Pi-hole's configuration and add those domains automatically to **Dnsmasq** config:
+
+```bash
+local_domain="$(grep '^domain=' "$1" | cut -d'=' -f2)"
+if [ -n "$local_domain" ]; then
+    sed -n '/^[[:space:]]\+hosts = \[/,/\]/{/\[/d;/\]/d;p}' /opt/etc/pihole/pihole.toml | \
+        awk -F '"' '{split($2, a, " "); if (a[1] != "" && a[2] != "") print "address=/" a[2] "/" a[1]}' | \
+            grep -F ".$local_domain/" >> "$1" 
+fi
+```
+
 Start everything up:
 
 ```sh
