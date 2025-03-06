@@ -1,9 +1,8 @@
 Install **Entware**: https://github.com/Entware/Entware/wiki/Install-on-Asuswrt-Merlin-firmware
 
-~~Optional but recommended for security:  
+Optional:  
 Add `pihole` user in **USB Application -> Servers Center -> Samba**.  
-_You could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` to do this._~~  
-_This is no longer necessary, it can now run as `nobody` user._
+_You could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` to do this._
 
 Install **Pi-hole** package: https://github.com/jacklul/entware-pi-hole#installation
 
