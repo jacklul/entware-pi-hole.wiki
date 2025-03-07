@@ -62,7 +62,8 @@ It is also recommended to disable NTP feature to prevent it from interfering wit
   active = false
 ```
 
-In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).
+In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
+You should also disable `Forward local domain queries to upstream DNS` in **WAN -> Internet Connection**.
 
 Restart services:
 
