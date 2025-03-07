@@ -22,8 +22,7 @@ Install **Entware**:
 # replace /tmp/mnt/sda with the actual path to mounted storage!
 ```
 
-Optional:  
-Add `pihole` user in **USB Application -> Servers Center -> Samba**.
+Optional: Add `pihole` user in **USB Application -> Servers Center -> Samba**.
 
 Install **Pi-hole** package: https://github.com/jacklul/entware-pi-hole#installation
 
@@ -34,33 +33,70 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 ```bash
 #!/bin/sh
 
-# Ignore firmware defined servers
-sed '/^resolv-file=/ s/^/#/' -i "$1"
-sed '/^servers-file=/ s/^/#/' -i "$1"
-sed '/^server=/ s/^/#/' -i "$1"
+[ -z "$1" ] && exit 1
+tag="$(basename "$0")"
+PATH=/opt/sbin:/opt/bin:$PATH
 
-# Pi-hole should handle DNSSEC
-sed '/^dnssec/ s/^/#/' -i "$1"
-sed '/^trust-anchor/ s/^/#/' -i "$1"
-sed '/^proxy-dnssec/ s/^/#/' -i "$1"
+# Make sure Pi-hole is running on the expected port
+if netstat -tulnp | grep -qe "pihole-FTL" -e ":5053 "; then
+    # Ignore firmware defined servers
+    sed '/^resolv-file=/ s/^/#/' -i "$1"
+    sed '/^servers-file=/ s/^/#/' -i "$1"
+    sed '/^server=/ s/^/#/' -i "$1"
 
-# Pi-hole's won't work with this option
-sed '/^stop-dns-rebind/ s/^/#/' -i "$1"
+    # Define server to forward queries to
+    sed "/^user=/a server=127.0.0.1#5053" -i "$1"
 
-# Define server to forward queries to
-sed "/^user=/a server=127.0.0.1#5053" -i "$1"
+    # Forward origin IP and MAC address
+    pihole-FTL --config misc.dnsmasq_lines | grep -q "strip-subnet" && sed "/^server=/a add-subnet=32,128" -i "$1"
+    pihole-FTL --config misc.dnsmasq_lines | grep -q "strip-mac" && sed "/^server=/a add-mac=text" -i "$1"
 
-# Forward origin IP and MAC address
-sed "/^server=/a add-subnet=32,128" -i "$1"
-sed "/^server=/a add-mac=text" -i "$1"
+    # Pi-hole should handle DNSSEC
+    if grep -q "^dnssec" "$1"; then
+        logger -t "$tag" "Warning: Disabling DNSSEC support since Pi-hole should handle it instead!"
 
-# Let Pi-hole handle caching
-sed '/^cache-size=/ s/^/#/' -i "$1"
+        sed '/^dnssec/ s/^/#/' -i "$1"
+        sed '/^trust-anchor/ s/^/#/' -i "$1"
+        sed '/^proxy-dnssec/ s/^/#/' -i "$1"
+    fi
 
-# Make sure system uses Pi-hole for DNS requests
-if ! head -n 1 /tmp/resolv.conf | grep -q "^nameserver 127.0.0.1"; then
-    sed '/127.0.0.1/d' -i /tmp/resolv.conf
-    sed '1i nameserver 127.0.0.1' -i /tmp/resolv.conf
+    # Pi-hole won't work with this option
+    if grep -q "^stop-dns-rebind" "$1"; then
+        logger -t "$tag" "Warning: Disabling DNS Rebind protection to prevent interference with Pi-hole!"
+
+        sed '/^stop-dns-rebind/ s/^/#/' -i "$1"
+    fi
+
+    # Let Pi-hole handle caching
+    sed '/^cache-size=/ s/^/#/' -i "$1"
+
+    # Any DNS entry including LAN domain name will not be forwarded to Pi-hole when
+    # 'Forward local domain queries' is disabled in the router settings.
+    # Parse Pi-hole config and put those domains into Dnsmasq config directly instead...
+    if grep -q "^local=" "$1"; then
+        local_domain="$(grep '^domain=' "$1" | cut -d'=' -f2)"
+
+        if [ -n "$local_domain" ]; then
+            cat << EOF >> "$1"
+
+# Pi-hole Local DNS (.$local_domain domain only)
+EOF
+            pihole-FTL --config dns.hosts | tr -d '[]' | tr ',' '\n' | \
+                sed -E 's/ *([0-9.]+) ([a-z0-9.-]+)/address=\/\2\/\1/' | \
+                    grep -F ".$local_domain/" >> "$1" 
+        fi
+    fi
+
+    # Warn if DNS loop configuration is detected
+    if ! grep -q "^local=" "$1" && pihole-FTL --config dns.revServers | grep -q "127.0.0.1#53"; then
+        logger -t "$tag" "Warning: DNS loop configuration detected - 'Forward local domain queries' is enabled in the router settings while Pi-hole uses the router for reverse lookups!"
+    fi
+
+    # Make sure system uses Pi-hole for DNS requests
+    if ! head -n 1 /tmp/resolv.conf | grep -q "^nameserver 127.0.0.1"; then
+        sed '/127.0.0.1/d' -i /tmp/resolv.conf
+        sed '1i nameserver 127.0.0.1' -i /tmp/resolv.conf
+    fi
 fi
 ```
 
@@ -100,19 +136,8 @@ It is also recommended to disable NTP feature to prevent it from interfering wit
   active = false
 ```
 
-In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).
-
-**Warning**: If you intend to add domains to Pi-hole's Local DNS that include your LAN domain name, be aware that **Dnsmasq** will not forward queries for those domains.  
-You can add the following to `/jffs/scripts/dnsmasq.postconf` script to parse Pi-hole's configuration and add those domains automatically to **Dnsmasq** config:
-
-```bash
-local_domain="$(grep '^domain=' "$1" | cut -d'=' -f2)"
-if [ -n "$local_domain" ]; then
-    sed -n '/^[[:space:]]\+hosts = \[/,/\]/{/\[/d;/\]/d;p}' /opt/etc/pihole/pihole.toml | \
-        awk -F '"' '{split($2, a, " "); if (a[1] != "" && a[2] != "") print "address=/" a[2] "/" a[1]}' | \
-            grep -F ".$local_domain/" >> "$1" 
-fi
-```
+In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
+You should also disable `Forward local domain queries to upstream DNS` in **WAN -> Internet Connection**.
 
 Start everything up:
 
