@@ -39,13 +39,10 @@ sed '/^resolv-file=/ s/^/#/' -i "$1"
 sed '/^servers-file=/ s/^/#/' -i "$1"
 sed '/^server=/ s/^/#/' -i "$1"
 
-# Let Pi-hole handle DNSSEC if needed
+# Pi-hole should handle DNSSEC
 sed '/^dnssec/ s/^/#/' -i "$1"
 sed '/^trust-anchor/ s/^/#/' -i "$1"
 sed '/^proxy-dnssec/ s/^/#/' -i "$1"
-
-# Let Pi-hole handle caching
-sed '/^cache-size=/ s/^/#/' -i "$1"
 
 # Pi-hole's won't work with this option
 sed '/^stop-dns-rebind/ s/^/#/' -i "$1"
@@ -56,6 +53,9 @@ sed "/^user=/a server=127.0.0.1#5053" -i "$1"
 # Forward origin IP and MAC address
 sed "/^server=/a add-subnet=32,128" -i "$1"
 sed "/^server=/a add-mac=text" -i "$1"
+
+# Let Pi-hole handle caching
+sed '/^cache-size=/ s/^/#/' -i "$1"
 
 # Make sure system uses Pi-hole for DNS requests
 if ! head -n 1 /tmp/resolv.conf | grep -q "^nameserver 127.0.0.1"; then
