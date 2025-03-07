@@ -47,7 +47,7 @@ sed '/^proxy-dnssec/ s/^/#/' -i "$1"
 # Let Pi-hole handle caching
 sed '/^cache-size=/ s/^/#/' -i "$1"
 
-# Pi-hole's Local DNS and 'pi.hole' domain won't work with this option
+# Pi-hole's won't work with this option
 sed '/^stop-dns-rebind/ s/^/#/' -i "$1"
 
 # Define server to forward queries to
