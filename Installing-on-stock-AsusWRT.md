@@ -39,9 +39,6 @@ sed '/^resolv-file=/ s/^/#/' -i "$1"
 sed '/^servers-file=/ s/^/#/' -i "$1"
 sed '/^server=/ s/^/#/' -i "$1"
 
-# Pi-hole's Local DNS feature won't work with this option
-sed '/^stop-dns-rebind/ s/^/#/' -i "$1"
-
 # Let Pi-hole handle DNSSEC if needed
 sed '/^dnssec/ s/^/#/' -i "$1"
 sed '/^trust-anchor/ s/^/#/' -i "$1"
@@ -50,12 +47,11 @@ sed '/^proxy-dnssec/ s/^/#/' -i "$1"
 # Let Pi-hole handle caching
 sed '/^cache-size=/ s/^/#/' -i "$1"
 
+# Pi-hole's Local DNS and 'pi.hole' domain won't work with this option
+sed '/^stop-dns-rebind/ s/^/#/' -i "$1"
+
 # Define server to forward queries to
 sed "/^user=/a server=127.0.0.1#5053" -i "$1"
-
-# Prevent the router from forwarding local lookups further
-! grep -q "^bogus-priv" "$1" && sed "/^server=/a bogus-priv" -i "$1"
-! grep -q "^domain-needed" "$1" && sed "/^server=/a domain-needed" -i "$1"
 
 # Forward origin IP and MAC address
 sed "/^server=/a add-subnet=32,128" -i "$1"
