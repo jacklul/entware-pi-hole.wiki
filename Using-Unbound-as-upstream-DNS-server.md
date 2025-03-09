@@ -4,8 +4,8 @@ Create new `/opt/etc/unbound/unbound.conf`:
 
 ```conf
 server:
-	#verbosity: 1
-	#logfile: "/opt/var/log/unbound.log"
+	verbosity: 0
+	logfile: "/opt/var/log/unbound.log"
 	use-syslog: yes
 
 	pidfile: "/opt/var/run/unbound.pid"
