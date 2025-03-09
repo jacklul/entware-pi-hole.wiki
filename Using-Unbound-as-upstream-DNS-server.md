@@ -6,7 +6,6 @@ Create new `/opt/etc/unbound/unbound.conf`:
 server:
 	verbosity: 0
 	logfile: "/opt/var/log/unbound.log"
-	use-syslog: yes
 
 	pidfile: "/opt/var/run/unbound.pid"
 
