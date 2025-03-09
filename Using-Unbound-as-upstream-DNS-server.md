@@ -5,7 +5,7 @@ Create new `/opt/etc/unbound/unbound.conf`:
 ```conf
 server:
 	verbosity: 0
-	logfile: "/opt/var/log/unbound.log"
+	#logfile: "/opt/var/log/unbound.log"
 
 	pidfile: "/opt/var/run/unbound.pid"
 
