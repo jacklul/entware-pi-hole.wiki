@@ -81,7 +81,7 @@ if netstat -tulnp | grep -qe "pihole-FTL" -e ":5053 "; then
 
             cat << EOF >> "$1"
 
-# Pi-hole Local DNS (.$local_domain domain only)
+# Pi-hole Local DNS ('$local_domain' domain only)
 EOF
 
             pihole-FTL --config dns.hosts | tr -d '[]' | tr ',' '\n' | \
