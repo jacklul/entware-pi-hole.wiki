@@ -77,6 +77,8 @@ if netstat -tulnp | grep -qe "pihole-FTL" -e ":5053 "; then
         local_domain="$(grep '^domain=' "$1" | cut -d'=' -f2)"
 
         if [ -n "$local_domain" ]; then
+            logger -t "$tag" "Adding Pi-hole Local DNS entries for domain '$local_domain'..."
+
             cat << EOF >> "$1"
 
 # Pi-hole Local DNS (.$local_domain domain only)
