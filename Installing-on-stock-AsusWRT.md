@@ -34,11 +34,13 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 #!/bin/sh
 
 [ -z "$1" ] && exit 1
-tag="$(basename "$0")"
+
 PATH=/opt/sbin:/opt/bin:$PATH
+resolvconf="$(readlink -f /etc/resolv.conf)"
+syslog_tag="$(basename "$0")"
 
 # Make sure Pi-hole is running on the expected port
-if netstat -tulnp | grep -qe "pihole-FTL" -e ":5053 "; then
+if netstat -tulnp | grep -Fq "127.0.0.1:5053"; then
     # Ignore firmware defined servers
     sed '/^resolv-file=/ s/^/#/' -i "$1"
     sed '/^servers-file=/ s/^/#/' -i "$1"
@@ -48,12 +50,15 @@ if netstat -tulnp | grep -qe "pihole-FTL" -e ":5053 "; then
     sed "/^user=/a server=127.0.0.1#5053" -i "$1"
 
     # Forward origin IP and MAC address
-    pihole-FTL --config misc.dnsmasq_lines | grep -q "strip-subnet" && sed "/^server=/a add-subnet=32,128" -i "$1"
-    pihole-FTL --config misc.dnsmasq_lines | grep -q "strip-mac" && sed "/^server=/a add-mac=text" -i "$1"
+    pihole-FTL --config misc.dnsmasq_lines | grep -Fq "strip-subnet" && sed "/^server=/a add-subnet=32,128" -i "$1"
+    pihole-FTL --config misc.dnsmasq_lines | grep -Fq "strip-mac" && sed "/^server=/a add-mac=text" -i "$1"
+
+    # Let Pi-hole handle caching
+    sed '/^cache-size=/ s/^/#/' -i "$1"
 
     # Pi-hole should handle DNSSEC
     if grep -q "^dnssec" "$1"; then
-        logger -t "$tag" "Warning: Disabling DNSSEC support since Pi-hole should handle it instead!"
+        logger -t "$syslog_tag" "Warning: Disabling DNSSEC support since Pi-hole should handle it instead!"
 
         sed '/^dnssec/ s/^/#/' -i "$1"
         sed '/^trust-anchor/ s/^/#/' -i "$1"
@@ -62,13 +67,10 @@ if netstat -tulnp | grep -qe "pihole-FTL" -e ":5053 "; then
 
     # Pi-hole won't work with this option
     if grep -q "^stop-dns-rebind" "$1"; then
-        logger -t "$tag" "Warning: Disabling DNS Rebind protection to prevent interference with Pi-hole!"
+        logger -t "$syslog_tag" "Warning: Disabling DNS Rebind protection to prevent interference with Pi-hole!"
 
         sed '/^stop-dns-rebind/ s/^/#/' -i "$1"
     fi
-
-    # Let Pi-hole handle caching
-    sed '/^cache-size=/ s/^/#/' -i "$1"
 
     # Any DNS entry including LAN domain name will not be forwarded to Pi-hole when
     # 'Forward local domain queries' is disabled in the router settings.
@@ -77,7 +79,7 @@ if netstat -tulnp | grep -qe "pihole-FTL" -e ":5053 "; then
         local_domain="$(grep '^domain=' "$1" | cut -d'=' -f2)"
 
         if [ -n "$local_domain" ]; then
-            logger -t "$tag" "Adding Pi-hole Local DNS entries for domain '$local_domain'..."
+            logger -t "$syslog_tag" "Adding Pi-hole Local DNS entries for domain '$local_domain'..."
 
             cat << EOF >> "$1"
 
@@ -91,14 +93,16 @@ EOF
     fi
 
     # Warn if DNS loop configuration is detected
-    if ! grep -q "^local=" "$1" && pihole-FTL --config dns.revServers | grep -q "127.0.0.1#53"; then
-        logger -t "$tag" "Warning: DNS loop configuration detected - 'Forward local domain queries' is enabled in the router settings while Pi-hole uses the router for reverse lookups!"
+    if ! grep -q "^local=" "$1" && pihole-FTL --config dns.revServers | grep -Fq "127.0.0.1#53"; then
+        logger -t "$syslog_tag" "Warning: DNS loop configuration detected - 'Forward local domain queries' is enabled in the router settings while Pi-hole uses the router for reverse lookups!"
     fi
 
     # Make sure system uses Pi-hole for DNS requests
-    if ! head -n 1 /tmp/resolv.conf | grep -q "^nameserver 127.0.0.1"; then
-        sed '/127.0.0.1/d' -i /tmp/resolv.conf
-        sed '1i nameserver 127.0.0.1' -i /tmp/resolv.conf
+    if ! head -n 1 "$resolvconf" | grep -q "^nameserver 127.0.0.1"; then
+        logger -t "$syslog_tag" "Modifying '$resolvconf' to prioritize Pi-hole..."
+
+        sed '/127.0.0.1/d' -i "$resolvconf"
+        sed '1i nameserver 127.0.0.1' -i "$resolvconf"
     fi
 fi
 ```
