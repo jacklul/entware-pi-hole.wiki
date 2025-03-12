@@ -5,6 +5,10 @@ Create new `/opt/etc/unbound/unbound.conf`:
 ```conf
 server:
 	verbosity: 0
+
+	# To log to file you must set chroot to ""
+	# or set logfile to "/opt/var/lib/unbound/unbound.log"
+	# By default logs are sent to syslog
 	#logfile: "/opt/var/log/unbound.log"
 
 	pidfile: "/opt/var/run/unbound.pid"
