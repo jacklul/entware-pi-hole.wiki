@@ -117,7 +117,7 @@ chown -R nobody :nobody /opt/var/lib/unbound
 chmod 755 /opt/var/lib/unbound
 ```
 
-If you wish to use external root hints file or enable DNSSEC check the instructions within the config file.
+**If you wish to use external root hints file or enable DNSSEC then check the instructions within the config file.**
 
 Start **Unbound** service - `/opt/etc/init.d/S61unbound start`.
 
