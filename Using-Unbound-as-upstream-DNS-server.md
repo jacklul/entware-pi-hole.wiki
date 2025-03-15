@@ -28,7 +28,7 @@ server:
     # Whether IPv6 queries are answered or issued
     # May be set to no if you don't have IPv6 connectivity
     do-ip6: yes
-    
+
     # You want to leave this to no unless you have native IPv6 connectivity.
     prefer-ip6: no
 
@@ -41,7 +41,7 @@ server:
 
     # Trust glue only if it is within the servers authority
     harden-glue: yes
-    
+
     # Require DNSSEC data for trust-anchored zones,
     # if such data is absent, the zone becomes bogus
     harden-dnssec-stripped: yes
