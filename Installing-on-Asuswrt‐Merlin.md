@@ -16,8 +16,6 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 
 [ -z "$1" ] && exit 1
 
-resolvconf="$(readlink -f /etc/resolv.conf)"
-
 # Make firmware Dnsmasq listen for DNS on non-default port (we need it for the reverse lookups)
 if ! grep -q "^port=8053" "$1"; then
     sed '/^port=/ s/^/#/' -i "$1"
@@ -25,6 +23,7 @@ if ! grep -q "^port=8053" "$1"; then
 fi
 
 # Make sure system uses Pi-hole for DNS requests
+resolvconf="$(readlink -f /etc/resolv.conf)"
 if ! head -n 1 "$resolvconf" | grep -q "^nameserver 127.0.0.1"; then
     sed '/127.0.0.1/d' -i "$resolvconf"
     sed '1i nameserver 127.0.0.1' -i "$resolvconf"
