@@ -106,6 +106,15 @@ server:
     #neg-cache-size: 10k
     #num-queries-per-thread: 30
     #target-fetch-policy: "2 1 0 0 0 0"
+
+# Speed up recursion speed by having the root zone cached
+auth-zone:
+    name: "."
+    url: "https://www.internic.net/domain/root.zone"
+    fallback-enabled: yes
+    for-downstream: no
+    for-upstream: yes
+    zonefile: "/opt/var/lib/unbound/root.zone"
 ```
 _Based on [docs.pi-hole.net/guides/dns/unbound/](https://docs.pi-hole.net/guides/dns/unbound/), also check [the official documentation](https://nlnetlabs.nl/documentation/unbound/unbound.conf/)._
 
