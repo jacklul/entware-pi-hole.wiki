@@ -48,7 +48,7 @@ server:
 
     # To enable DNSSEC uncomment the following line and run:
     #  install -m 644 /opt/etc/unbound/root.key /opt/var/lib/unbound/root.key
-    #  chown nobody:nobody/opt/var/lib/unbound/root.key
+    #  chown nobody:nobody /opt/var/lib/unbound/root.key
     #auto-trust-anchor-file: "/opt/var/lib/unbound/root.key"
 
     # Don't use Capitalization randomization as it known to cause DNSSEC issues sometimes
@@ -122,8 +122,8 @@ Create `/opt/var/lib/unbound` and set correct permissions:
 
 ```bash
 mkdir -p /opt/var/lib/unbound
-chown -R nobody :nobody /opt/var/lib/unbound
 chmod 755 /opt/var/lib/unbound
+chown -R nobody:nobody /opt/var/lib/unbound
 ```
 
 **If you wish to use external root hints file or enable DNSSEC then check the instructions within the config file.**
