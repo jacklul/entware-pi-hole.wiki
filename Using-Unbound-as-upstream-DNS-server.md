@@ -121,8 +121,7 @@ _Based on [docs.pi-hole.net/guides/dns/unbound/](https://docs.pi-hole.net/guides
 Create `/opt/var/lib/unbound` and set correct permissions:
 
 ```bash
-mkdir -p /opt/var/lib/unbound
-chmod 755 /opt/var/lib/unbound
+mkdir -pm 755 /opt/var/lib/unbound
 chown -R nobody:nobody /opt/var/lib/unbound
 ```
 
