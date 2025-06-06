@@ -77,7 +77,7 @@ server:
     private-address: fe80::/10
 
     # Security enhancements, make sure to run the following command:
-    #  chown -R nobody:nobody /opt/var/lib/unbound && chmod 755 /opt/var/lib/unbound
+    #  chmod 755 /opt/var/lib/unbound && chown -R nobody:nobody /opt/var/lib/unbound
     username: "nobody"
     directory: "/opt/var/lib/unbound"
     chroot: "/opt/var/lib/unbound"
