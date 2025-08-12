@@ -34,8 +34,19 @@ Replace `br0` with the main interface that handles LAN connection in your device
 
 On **Asus** routers you can replace the service script above with:
 - on **stock firmware** - you can use `extra-ip.sh` script from [jacklul/asuswrt-scripts](https://github.com/jacklul/asuswrt-scripts) repository
-- on **Asuswrt-Merlin** - you can use `/jffs/scripts/services-start` script to run `ip addr add ...` command from the above script
-  - you might also need to watch for network related events in `/jffs/scripts/service-event-end` script as those can reconfigure the interface
+- on **Asuswrt-Merlin** - you can use `/jffs/scripts/services-start` script to run `ip addr add ...` command from the above script, sample script:
+  ```shell
+  #!/bin/sh
+  
+  ADDRESS=192.168.1.254/24
+  INTERFACE=br0
+  
+  if ! ip addr show dev "$INTERFACE" | grep -q "inet $ADDRESS "; then
+      ip addr add "$ADDRESS" brd + dev "$INTERFACE" label "$INTERFACE:extra"
+      echo "Added $ADDRESS to $INTERFACE"
+  fi
+  ```
+  You might also need to watch for network related events in `/jffs/scripts/service-event-end` script and re-run the code above as those can reconfigure the interface.
 
 Update `/opt/etc/pihole/pihole.toml`:
 
