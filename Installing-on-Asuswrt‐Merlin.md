@@ -1,4 +1,4 @@
-**This guide will configure Pi-hole to replace firmware's DNS resolver.**
+**This guide will configure Pi-hole to replace the firmware's DNS resolver.**
 
 Install **Entware**: https://github.com/Entware/Entware/wiki/Install-on-Asuswrt-Merlin-firmware
 
