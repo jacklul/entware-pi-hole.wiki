@@ -53,5 +53,5 @@ Update `/opt/etc/pihole/pihole.toml`:
 
 In both files replace `192.168.1.254` with the address you wish to use, it should be within range of your LAN network.
 
-Restart **Pi-hole** service - `/opt/etc/init.d/S65pihole-FTL restart`.
+Restart **Pi-hole** service - `/opt/etc/init.d/S65pihole-FTL restart`.  
 Access the web UI at [pi.hole](http://pi.hole) or [192.168.1.254](http://192.168.1.254).
