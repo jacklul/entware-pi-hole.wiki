@@ -18,7 +18,7 @@ case "$1" in
         [ "$ENABLED" != "yes" ] && exit 0
 
         if ! ip addr show dev "$INTERFACE" | grep -q "inet $ADDRESS "; then
-            ip addr add "$ADDRESS" dev "$INTERFACE"
+            ip addr add "$ADDRESS" brd + dev "$INTERFACE" label "$INTERFACE:extra"
             echo "Added $ADDRESS to $INTERFACE"
         fi
     ;;
