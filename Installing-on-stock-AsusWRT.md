@@ -1,3 +1,5 @@
+### This guide will configure firmware's DNS resolver to forward queries to the Pi-hole.
+
 This method utilizes scripts from [jacklul/asuswrt-scripts](https://github.com/jacklul/asuswrt-scripts) repository.  
 
 Install main startup script: https://github.com/jacklul/asuswrt-scripts#installation   
