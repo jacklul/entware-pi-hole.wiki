@@ -1,7 +1,7 @@
 You can make **Pi-hole**'s webserver use a dedicated IP making `pi.hole` domain work without conflicting with device's web UI.
 
 > [!NOTE]
-> This following service script is just an example!
+> This following service script is just an example!  
 > You will have to do some research on your own if it doesn't work on your device.
 
 Create a new service script in `/opt/etc/init.d/S05extra-ip`:
