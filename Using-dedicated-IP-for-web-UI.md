@@ -1,6 +1,10 @@
-You can make **Pi-hole**'s webserver use dedicated IP on the `br0` interface making `pi.hole` domain work without conflicting with router's admin web UI.
+You can make **Pi-hole**'s webserver use a dedicated IP making `pi.hole` domain work without conflicting with device's web UI.
 
-Create new service in `/opt/etc/init.d/S05extra-ip`:
+> [!NOTE]
+> This following service script is just an example!
+> It might work for your device, but in case it doesn't, you will have to do some research on your own.
+
+Create a new service script in `/opt/etc/init.d/S05extra-ip`:
 
 ```shell
 #!/bin/sh
@@ -26,9 +30,9 @@ case "$1" in
     ;;
 esac
 ```
-Replace `br0` with the main bridge interface that handles LAN in your device.
+Replace `br0` with the main interface that handles LAN connection in your device.
 
-On **Asus** routers you can replace **Entware** service above with:
+On **Asus** routers you can replace service script above with:
 - on **stock firmware** - you can use `extra-ip.sh` script from [jacklul/asuswrt-scripts](https://github.com/jacklul/asuswrt-scripts) repository
 - on **Asuswrt-Merlin** - you can use `/jffs/scripts/services-start` script to run `ip addr add ...` command
   - you might also need to watch for network related events in `/jffs/scripts/service-event-end` script as those can reconfigure the interface
@@ -44,10 +48,10 @@ Update `/opt/etc/pihole/pihole.toml`:
 
 [webserver]
   port = "127.0.0.1:5080,192.168.1.254:80,192.168.1.254:443s"
-  # 127.0.0.1:5080 is required for some operations in 'pihole' command to not fail
+  # 127.0.0.1:5080 is required by some operations in 'pihole' command (API)
 ```
 
 In both files replace `192.168.1.254` with the address you wish to use, it should be within range of your LAN network.
 
-Restart **Pi-hole** service - `/opt/etc/init.d/S65pihole-FTL restart`.  
+Restart **Pi-hole** service - `/opt/etc/init.d/S65pihole-FTL restart`.
 Access the web UI at [pi.hole](http://pi.hole) or [192.168.1.254](http://192.168.1.254).
