@@ -43,7 +43,7 @@ Update `/opt/etc/pihole/pihole.toml`:
       IPv4 = "192.168.1.254"
 
 [webserver]
-  port = "127.0.0.1:5080,192.168.1.254:5080,192.168.1.254:5443s"
+  port = "127.0.0.1:5080,192.168.1.254:80,192.168.1.254:443s"
   # 127.0.0.1:5080 is required for some operations in 'pihole' command to not fail
 ```
 
