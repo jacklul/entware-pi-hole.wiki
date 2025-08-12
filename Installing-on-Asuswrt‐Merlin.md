@@ -1,3 +1,5 @@
+### This guide will configure Pi-hole to replace firmware's DNS resolver.
+
 Install **Entware**: https://github.com/Entware/Entware/wiki/Install-on-Asuswrt-Merlin-firmware
 
 Optional: Add `pihole` user in **USB Application -> Servers Center -> Samba**.  
@@ -38,7 +40,7 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
     "true,192.168.1.0/24,127.0.0.1#8053,lan"
   ]
 
-# this usually is not required as /etc/hosts should already have this
+# This is usually not required as /etc/hosts should already have this
 #  hosts = [
 #    "192.168.1.1 www.asusrouter.com"
 #  ]
