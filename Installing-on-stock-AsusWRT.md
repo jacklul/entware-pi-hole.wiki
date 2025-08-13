@@ -109,6 +109,26 @@ EOF
 fi
 ```
 
+Create `/opt/etc/init.d/S95restart-dnsmasq`:
+```shell
+#!/bin/sh
+# Restart Dnsmasq so that the changes from dnsmasq.postconf can apply
+
+case "$1" in
+    start)
+        {
+            sleep 15
+            service restart_dnsmasq
+        } > /dev/null 2>&1 &
+    ;;
+    restart)
+        service restart_dnsmasq
+    ;;
+esac
+```
+
+Make it executable - `chmod +x /opt/etc/init.d/S95restart-dnsmasq`.
+
 Edit `/opt/etc/pihole/pihole.toml` and modify:
 
 ```toml
