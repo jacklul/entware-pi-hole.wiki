@@ -109,6 +109,8 @@ EOF
 fi
 ```
 
+Make it executable - `chmod +x /jffs/scripts/dnsmasq.postconf`.
+
 Create `/opt/etc/init.d/S95restart-dnsmasq`:
 ```shell
 #!/bin/sh
