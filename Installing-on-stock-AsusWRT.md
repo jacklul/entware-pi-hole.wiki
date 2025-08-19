@@ -24,7 +24,7 @@ Install **Entware**:
 # replace /tmp/mnt/sda with the actual path to mounted storage!
 ```
 
-**Optional, but recommended:** Add `pihole` user in **USB Application -> Servers Center -> Samba**.
+**Optional but recommended:** Add `pihole` user in **USB Application -> Servers Center -> Samba**.
 
 Install **Pi-hole** package: https://github.com/jacklul/entware-pi-hole#installation
 
