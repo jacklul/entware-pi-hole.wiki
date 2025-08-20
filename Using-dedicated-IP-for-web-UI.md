@@ -4,7 +4,8 @@ You can make **Pi-hole**'s webserver use a dedicated IP making `pi.hole` domain 
 > This following scripts are just an example!  
 > You will have to do some research on your own if it doesn't work on your device.
 
-In the following instructions replace `192.168.1.254` with the address you wish to use, it should be within range of your LAN network.
+In the following instructions replace `192.168.1.254` with the IP address you wish to use.  
+<ins>**Make sure it is within your LAN network range but outside your DHCP allocation range.**</ins>
 
 Create a new service script in `/opt/etc/init.d/S05extra-ip`:
 
@@ -32,7 +33,7 @@ case "$1" in
     ;;
 esac
 ```
-Replace `br0` with the main interface that handles LAN connection in your device.
+Replace `br0` with the main interface that handles LAN connection on your device.
 
 On **Asus** routers you can replace the service script above with:
 - on **stock firmware** - you can use `extra-ip.sh` script from [jacklul/asuswrt-scripts](https://github.com/jacklul/asuswrt-scripts) repository
