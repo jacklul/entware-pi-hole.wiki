@@ -42,7 +42,7 @@ resolvconf="$(readlink -f /etc/resolv.conf)"
 syslog_tag="$(basename "$0")"
 
 # Make sure Pi-hole is running on the expected port
-if netstat -tulnp | grep -Fq "127.0.0.1:5053"; then
+if [ -f /opt/bin/pihole-FTL ] && netstat -tulnp | grep -Fq "127.0.0.1:5053"; then
     # Ignore firmware defined servers
     sed '/^resolv-file=/ s/^/#/' -i "$1"
     sed '/^servers-file=/ s/^/#/' -i "$1"
