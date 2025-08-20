@@ -41,7 +41,9 @@ PATH=/opt/sbin:/opt/bin:$PATH
 resolvconf="$(readlink -f /etc/resolv.conf)"
 syslog_tag="$(basename "$0")"
 
-# Make sure Pi-hole is running on the expected port
+# Make sure Pi-hole exists and is running on the expected port
+# This IF condition is optional, you can get rid of it if you wish but
+# until Pi-hole starts you might have no DNS resolution available
 if [ -f /opt/bin/pihole-FTL ] && netstat -tulnp | grep -Fq "127.0.0.1:5053"; then
     # Ignore firmware defined servers
     sed '/^resolv-file=/ s/^/#/' -i "$1"
