@@ -18,13 +18,13 @@ case "$1" in
         [ "$ENABLED" != "yes" ] && exit 0
 
         if ! ip addr show dev "$INTERFACE" | grep -q "inet $ADDRESS "; then
-            ip addr add "$ADDRESS" brd + dev "$INTERFACE" label "$INTERFACE:extra"
+            ip -4 addr add "$ADDRESS" brd + dev "$INTERFACE" label "$INTERFACE:extra"
             echo "Added $ADDRESS to $INTERFACE"
         fi
     ;;
     stop|kill)
         if ip addr show dev "$INTERFACE" | grep -q "inet $ADDRESS "; then
-            ip addr delete "$ADDRESS" dev "$INTERFACE"
+            ip -4 addr delete "$ADDRESS" dev "$INTERFACE" label "$INTERFACE:extra"
             echo "Removed $ADDRESS from $INTERFACE"
         fi
     ;;
@@ -42,8 +42,7 @@ On **Asus** routers you can replace the service script above with:
   INTERFACE=br0
   
   if ! ip addr show dev "$INTERFACE" | grep -q "inet $ADDRESS "; then
-      ip addr add "$ADDRESS" brd + dev "$INTERFACE" label "$INTERFACE:extra"
-      echo "Added $ADDRESS to $INTERFACE"
+      ip -4 addr add "$ADDRESS" brd + dev "$INTERFACE" label "$INTERFACE:extra"
   fi
   ```
   You might also need to watch for network related events in `/jffs/scripts/service-event-end` script and re-run the code above as those can reconfigure the interface.
