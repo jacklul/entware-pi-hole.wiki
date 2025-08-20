@@ -4,6 +4,8 @@ You can make **Pi-hole**'s webserver use a dedicated IP making `pi.hole` domain 
 > This following service script is just an example!  
 > You will have to do some research on your own if it doesn't work on your device.
 
+In the following examples replace `192.168.1.254` with the address you wish to use, it should be within range of your LAN network.
+
 Create a new service script in `/opt/etc/init.d/S05extra-ip`:
 
 ```shell
@@ -60,8 +62,6 @@ Update `/opt/etc/pihole/pihole.toml`:
   port = "127.0.0.1:5080,192.168.1.254:80,192.168.1.254:443s"
   # 127.0.0.1:5080 is required by some operations in 'pihole' command (API)
 ```
-
-In both files replace `192.168.1.254` with the address you wish to use, it should be within range of your LAN network.
 
 Restart **Pi-hole** service - `/opt/etc/init.d/S65pihole-FTL restart`.  
 Access the web UI at [pi.hole](http://pi.hole) or [192.168.1.254](http://192.168.1.254).
