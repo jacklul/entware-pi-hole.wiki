@@ -64,5 +64,6 @@ Update `/opt/etc/pihole/pihole.toml`:
   # 127.0.0.1:5080 is required by some operations in 'pihole' command (API)
 ```
 
-Restart **Pi-hole** service - `/opt/etc/init.d/S65pihole-FTL restart`.  
+**Pi-hole** should detect the changes in the config file and restart itself but in case it didn't run `/opt/etc/init.d/S65pihole-FTL restart`. 
+ 
 Access the web UI at [pi.hole](http://pi.hole) or [192.168.1.254](http://192.168.1.254).
