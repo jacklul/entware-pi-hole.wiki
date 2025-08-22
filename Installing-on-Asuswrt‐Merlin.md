@@ -67,11 +67,11 @@ It is also recommended to disable NTP feature to prevent it from interfering wit
 In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
 You should also disable `Forward local domain queries to upstream DNS` in **WAN -> Internet Connection**.
 
-Restart services:
+Start **Pi-hole** service and restart **Dnsmasq**:
 
 ```sh
+/opt/etc/init.d/S65pihole-FTL start
 service restart_dnsmasq
-/opt/etc/init.d/S65pihole-FTL restart
 ```
 
 Access **Pi-hole**'s web UI at `asusrouter.com:5080` or `asusrouter.com:5443`.
