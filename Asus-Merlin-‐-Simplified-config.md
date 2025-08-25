@@ -54,6 +54,17 @@ pihole setpassword
 
 8) Open 'http://192.168.1.20/admin/login'. See if it has any warnings. Examine any log messages in /opt/var/log/messages. Also check out log files in /opt/var/log/messages/pihole.
 
-9) If it looks as if PiHole is running properly, go to "DNS Director" tab on Asus web interface. Enable it (set to ON). Set "Global Redirection" to "User defined 1", set "User defined DNS 1" to 192.168.1.20, hit "Apply". Try to go to a webpage on any connected device, and check that you are registering hits in PiHole web interface ('http://192.168.1.20/admin/login').
+9) If it looks as if PiHole is running properly, go to "DNS Director" tab on Asus web interface. Enable it (set to ON). Set "Global Redirection" to "User defined 1", set "User defined DNS 1" to 192.168.1.20, hit "Apply". Try to go to a webpage on any connected device, and check that you are registering DNS hits in PiHole web interface ('http://192.168.1.20/admin/login').
+
+Notes:
+
+To bypass PiHole for all devices, set "Global Redirection" back to "Router".
+
+If not using unbound, reconfigure pihole.toml back to the stock DNS server:
+```bash
+  upstreams = [
+    "127.0.0.1#53535"
+  ] ### CHANGED, default = []
+```
 
 
