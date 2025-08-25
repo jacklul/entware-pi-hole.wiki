@@ -37,33 +37,28 @@ Create `/jffs/scripts/dnsmasq.postconf`:
 
 [ -z "$1" ] && exit 1
 
-PATH=/opt/sbin:/opt/bin:$PATH
-resolvconf="$(readlink -f /etc/resolv.conf)"
-syslog_tag="$(basename "$0")"
-
-# Make sure Pi-hole exists and is running on the expected port
+# Make sure Pi-hole binary exists and is running on the expected port
 # This IF condition is optional, you can get rid of it if you wish but
 # until Pi-hole starts you might have no DNS resolution available
 if [ -f /opt/bin/pihole-FTL ] && netstat -tulnp | grep -Fq "127.0.0.1:5053"; then
-    # Ignore firmware defined servers
+    # Ignore WAN DNS settings
     sed '/^resolv-file=/ s/^/#/' -i "$1"
     sed '/^servers-file=/ s/^/#/' -i "$1"
     sed '/^server=/ s/^/#/' -i "$1"
 
-    # Define server to forward queries to
+    # Forward queries to Pi-hole
     sed "/^user=/a server=127.0.0.1#5053" -i "$1"
 
-    # Forward origin IP and MAC address
-    pihole-FTL --config misc.dnsmasq_lines | grep -Fq "strip-subnet" && sed "/^server=/a add-subnet=32,128" -i "$1"
-    pihole-FTL --config misc.dnsmasq_lines | grep -Fq "strip-mac" && sed "/^server=/a add-mac=text" -i "$1"
+    # Add IP and MAC address information to forwarded queries
+    /opt/bin/pihole-FTL --config misc.dnsmasq_lines | grep -Fq "strip-subnet" && sed "/^server=/a add-subnet=32,128" -i "$1"
+    /opt/bin/pihole-FTL --config misc.dnsmasq_lines | grep -Fq "strip-mac" && sed "/^server=/a add-mac=text" -i "$1"
 
     # Let Pi-hole handle caching
-    sed '/^cache-size=/ s/^/#/' -i "$1"
+    sed '/^cache-size/ s/^/#/' -i "$1"
+    sed "/^user=/a cache-size=0" -i "$1"
 
-    # Pi-hole should handle DNSSEC
+    # Let Pi-hole handle DNSSEC
     if grep -q "^dnssec" "$1"; then
-        logger -t "$syslog_tag" "Warning: Disabling DNSSEC support since Pi-hole should handle it instead!"
-
         sed '/^dnssec/ s/^/#/' -i "$1"
         sed '/^trust-anchor/ s/^/#/' -i "$1"
         sed '/^proxy-dnssec/ s/^/#/' -i "$1"
@@ -71,8 +66,6 @@ if [ -f /opt/bin/pihole-FTL ] && netstat -tulnp | grep -Fq "127.0.0.1:5053"; the
 
     # Pi-hole won't work with this option
     if grep -q "^stop-dns-rebind" "$1"; then
-        logger -t "$syslog_tag" "Warning: Disabling DNS Rebind protection to prevent interference with Pi-hole!"
-
         sed '/^stop-dns-rebind/ s/^/#/' -i "$1"
     fi
 
@@ -83,28 +76,25 @@ if [ -f /opt/bin/pihole-FTL ] && netstat -tulnp | grep -Fq "127.0.0.1:5053"; the
         local_domain="$(grep '^domain=' "$1" | cut -d'=' -f2)"
 
         if [ -n "$local_domain" ]; then
-            logger -t "$syslog_tag" "Adding Pi-hole Local DNS entries for domain '$local_domain'..."
-
             cat << EOF >> "$1"
 
 # Pi-hole Local DNS ('$local_domain' domain only)
 EOF
 
-            pihole-FTL --config dns.hosts | tr -d '[]' | tr ',' '\n' | \
+            /opt/bin/pihole-FTL --config dns.hosts | tr -d '[]' | tr ',' '\n' | \
                 sed -E 's/ *([0-9.]+) ([a-z0-9.-]+)/address=\/\2\/\1/' | \
-                    grep -F ".$local_domain/" >> "$1" 
+                    grep -F ".$local_domain/" >> "$1"
         fi
     fi
 
     # Warn if DNS loop configuration is detected
-    if ! grep -q "^local=" "$1" && pihole-FTL --config dns.revServers | grep -Fq "127.0.0.1#53"; then
-        logger -t "$syslog_tag" "Warning: DNS loop configuration detected - 'Forward local domain queries' is enabled in the router settings while Pi-hole uses the router for reverse lookups!"
+    if ! grep -q "^local=" "$1" && /opt/bin/pihole-FTL --config dns.revServers | grep -Fq "127.0.0.1#53"; then
+        logger -t "$(basename "$0")" "Warning: DNS loop configuration detected - 'Forward local domain queries' is enabled in the router settings while Pi-hole uses the router for reverse lookups!"
     fi
 
     # Make sure system uses Pi-hole for DNS requests
+    resolvconf="$(readlink -f /etc/resolv.conf)"
     if ! head -n 1 "$resolvconf" | grep -q "^nameserver 127.0.0.1"; then
-        logger -t "$syslog_tag" "Modifying '$resolvconf' to prioritize Pi-hole..."
-
         sed '/127.0.0.1/d' -i "$resolvconf"
         sed '1i nameserver 127.0.0.1' -i "$resolvconf"
     fi
