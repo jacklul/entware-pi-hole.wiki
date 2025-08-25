@@ -810,7 +810,7 @@
     #
     # Possible values are:
     #     <valid Pi-hole password hash>
-    pwhash = "$BALLOON-SHA256$v=1$s=1024,t=32$NSJ1/uX5kTCQhl+OvQEyXQ==$DNSUWHpjRlrh6QXQ8aqRuAq3EtrHlswV6ZRJK8l8iAY=" ### CHANGED, default = ""
+    pwhash = ""
 
     # Pi-hole 2FA TOTP secret. When set to something different than "", 2FA authentication
     # will be enforced for the API and the web interface. This setting is write-only, you
