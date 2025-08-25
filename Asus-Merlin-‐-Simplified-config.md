@@ -9,7 +9,10 @@ Check your "**DNS Director**" tab on Asus web interface, capture your current se
 Assuming you are running Entware on Asus Merlin, open AMTM from command line, and uninstall Diversion from menu (d, 6 from within Diversion) if it is currently running. Backup config first if you'd like (d, 8) before uninstalling for possible future use. Here we are reverting back to stock Merlin DNS server.
 
 **2)** 
-Follow instructions on how to install Entware version of PiHole after setting up the correct repository. Stop after the download [_opkg update && opkg install pi-hole_], don't start anything yet. After you install it you should have this file: /opt/etc/init.d/S65pihole-FTL
+Follow instructions on how to install Entware version of PiHole after setting up the correct repository:
+https://github.com/jacklul/entware-pi-hole#installation
+
+Stop after the install step [_opkg update && opkg install pi-hole_], don't start anything yet. After you install it you should have this file: /opt/etc/init.d/S65pihole-FTL
 
 **3)** 
 Open AMTM again, install "**unbound Manager**". Hit "1" (update), hit "3" (start). Now you should have unbound running on 127.0.0.1:53535
