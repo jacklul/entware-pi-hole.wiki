@@ -44,7 +44,7 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
   port = "5080,[::]:5080,5443s,[::]:5443s"
 ```
 
-Change `192.168.1.0/24` to match your LAN network, `lan` to match your LAN domain name.
+Change `192.168.1.0/24` to match your LAN network and `lan` to match your LAN domain name.
 
 It is also recommended to disable NTP feature to prevent it from interfering with firmware time sync:
 
