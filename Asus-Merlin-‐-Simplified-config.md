@@ -4,7 +4,7 @@ The goal here is to run an on-router instance of PiHole, keep it as a separate v
 
 0) Check your "DNS Director" tab on Asus web interface, capture your current settings as screenshots. Set "Global Redirection" to "Router", hit "Apply".
 
-1) Assuming you are running Entware on Asus Merlin, open AMTM from command line, and uninstall Diversion from menu (d, 6 from within Diversion). Backup config first if you'd like (d, 8) before uninstalling for possible future use. Here we are reverting back to stock Merlin DNS server.
+1) Assuming you are running Entware on Asus Merlin, open AMTM from command line, and uninstall Diversion from menu (d, 6 from within Diversion) if it is currently running. Backup config first if you'd like (d, 8) before uninstalling for possible future use. Here we are reverting back to stock Merlin DNS server.
 
 2) Follow instructions on how to install Entware version of PiHole after setting up the correct repository. Stop after the download [opkg update && opkg install pi-hole], don't start anything yet. After you install it you should have this file: /opt/etc/init.d/S65pihole-FTL
 
@@ -40,7 +40,7 @@ esac
 ```
 Change script permissions : chmod 755 /opt/etc/init.d/S64extra-ip
 
-
+6) All the required updates are going into '/opt/etc/pihole/pihole.toml' config file. Please see my default config, and my working config pihole.toml files. You can diff these 2, as well as your default config and my default config. Probably easiest to copy my working config as is, and replace the password via 'pihole setpassword'
 
 
 
