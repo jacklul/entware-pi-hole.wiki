@@ -12,7 +12,7 @@ The goal here is to run an on-router instance of PiHole, keep it as a separate v
 
 4) In the following, we'll assume your virtual IP for this PiHole instance is 192.168.1.20, ensure this value is outside of the DHCP range in LAN/DHCP Server page. With this IP we'll set up a new virtual IP, and make the PiHole service listen on 192.168.1.20:53
 
-5) Create a script named '/opt/etc/init.d/S64extra-ip' , with these contents while replacing IP in ADDRESS with the one you want to use for PiHole:
+5) Create a script named '/opt/etc/init.d/S64extra-ip' , with these contents while replacing 192.168.1.20 in ADDRESS with the one you want to use for PiHole:
 
 ```bash
 #!/bin/sh
