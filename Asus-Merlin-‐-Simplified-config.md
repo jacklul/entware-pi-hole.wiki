@@ -69,3 +69,197 @@ If not using unbound, reconfigure pihole.toml back to the stock DNS server:
 
 If using an external PiHole instance (not on the router), change "DNS Director" "Global Redirection" to "User defined 1", set "User defined DNS 1" to the IP of this external PiHole server. Add external PiHole ethernet address to the table below, and set to "No Redirection". Hit "Apply".
 
+Differences (diff -c) between blank and final customized pihole.toml that are posted as separate Wiki pages:
+```bash
+*** pihole.toml_o	2025-08-11 16:21:40.000000000 -0500
+--- pihole.toml	2025-08-25 16:06:49.719632891 -0500
+***************
+
+*** 9,15 ****
+    #
+    # Possible values are:
+    #     array of IP addresses and/or hostnames, optionally with a port (#...)
+!   upstreams = []
+  
+    # Use this option to control deep CNAME inspection. Disabling it might be beneficial
+    # for very low-end devices
+--- 9,17 ----
+    #
+    # Possible values are:
+    #     array of IP addresses and/or hostnames, optionally with a port (#...)
+!   upstreams = [
+!     "127.0.0.1#53535"
+!   ] ### CHANGED, default = []
+  
+    # Use this option to control deep CNAME inspection. Disabling it might be beneficial
+    # for very low-end devices
+***************
+*** 145,151 ****
+    #
+    # Possible values are:
+    #     a valid interface name
+!   interface = "eth0"
+  
+    # Add A, AAAA and PTR records to the DNS. This adds one or more names to the DNS with
+    # associated IPv4 (A) and IPv6 (AAAA) records
+--- 147,153 ----
+    #
+    # Possible values are:
+    #     a valid interface name
+!   interface = "br0:pihole" ### CHANGED, default = "eth0"
+  
+    # Add A, AAAA and PTR records to the DNS. This adds one or more names to the DNS with
+    # associated IPv4 (A) and IPv6 (AAAA) records
+***************
+*** 187,193 ****
+    #       configuration file. This is useful if you want to manually configure the
+    #       listening mode in auxiliary configuration files. This option is really meant
+    #       for advanced users only, support for this option may be limited.
+!   listeningMode = "LOCAL"
+  
+    # Log DNS queries and replies to pihole.log
+    queryLogging = true
+--- 189,195 ----
+    #       configuration file. This is useful if you want to manually configure the
+    #       listening mode in auxiliary configuration files. This option is really meant
+    #       for advanced users only, support for this option may be limited.
+!   listeningMode = "BIND" ### CHANGED, default = "LOCAL"
+  
+    # Log DNS queries and replies to pihole.log
+    queryLogging = true
+***************
+*** 324,336 ****
+        # be used to use a fixed, rather than the dynamically obtained, address when Pi-hole
+        # responds to the following names: [ "pi.hole", "<the device's hostname>",
+        # "pi.hole.<local domain>", "<the device's hostname>.<local domain>" ]
+!       force4 = false
+  
+        # Custom IPv4 address for the Pi-hole host
+        #
+        # Possible values are:
+        #     <valid IPv4 address> or empty string ("")
+!       IPv4 = ""
+  
+        # Use a specific IPv6 address for the Pi-hole host? See description for the IPv4
+        # variant above for further details.
+--- 326,338 ----
+        # be used to use a fixed, rather than the dynamically obtained, address when Pi-hole
+        # responds to the following names: [ "pi.hole", "<the device's hostname>",
+        # "pi.hole.<local domain>", "<the device's hostname>.<local domain>" ]
+!       force4 = true ### CHANGED, default = false
+  
+        # Custom IPv4 address for the Pi-hole host
+        #
+        # Possible values are:
+        #     <valid IPv4 address> or empty string ("")
+!       IPv4 = "192.168.1.20" ### CHANGED, default = ""
+  
+        # Use a specific IPv6 address for the Pi-hole host? See description for the IPv4
+        # variant above for further details.
+***************
+*** 483,489 ****
+  
+    [ntp.ipv4]
+      # Should FTL act as network time protocol (NTP) server (IPv4)?
+!     active = true
+  
+      # IPv4 address to listen on for NTP requests
+      #
+--- 485,491 ----
+  
+    [ntp.ipv4]
+      # Should FTL act as network time protocol (NTP) server (IPv4)?
+!     active = false ### CHANGED, default = true
+  
+      # IPv4 address to listen on for NTP requests
+      #
+***************
+*** 493,499 ****
+  
+    [ntp.ipv6]
+      # Should FTL act as network time protocol (NTP) server (IPv6)?
+!     active = true
+  
+      # IPv6 address to listen on for NTP requests
+      #
+--- 495,501 ----
+  
+    [ntp.ipv6]
+      # Should FTL act as network time protocol (NTP) server (IPv6)?
+!     active = false ### CHANGED, default = true
+  
+      # IPv6 address to listen on for NTP requests
+      #
+***************
+*** 503,509 ****
+  
+    [ntp.sync]
+      # Should FTL try to synchronize the system time with an upstream NTP server?
+!     active = true
+  
+      # NTP upstream server to sync with, e.g., "pool.ntp.org". Note that the NTP server
+      # should be located as close as possible to you in order to minimize the time offset
+--- 505,511 ----
+  
+    [ntp.sync]
+      # Should FTL try to synchronize the system time with an upstream NTP server?
+!     active = false ### CHANGED, default = true
+  
+      # NTP upstream server to sync with, e.g., "pool.ntp.org". Note that the NTP server
+      # should be located as close as possible to you in order to minimize the time offset
+***************
+*** 660,666 ****
+    #
+    # Possible values are:
+    #     comma-separated list of <[ip_address:]port>
+!   port = "80o,443os,[::]:80o,[::]:443os"
+  
+    # Maximum number of worker threads allowed.
+    # The Pi-hole web server handles each incoming connection in a separate thread.
+--- 662,668 ----
+    #
+    # Possible values are:
+    #     comma-separated list of <[ip_address:]port>
+!   port = "127.0.0.1:5080,192.168.1.20:80,192.168.1.20:5443s" ### CHANGED, default = "80o,443os,[::]:80o,[::]:443os"
+  
+    # Maximum number of worker threads allowed.
+    # The Pi-hole web server handles each incoming connection in a separate thread.
+***************
+*** 671,677 ****
+    # threads are only created when needed due to incoming connections.
+    # The value 0 means the number of threads is 50 (as per default settings of CivetWeb)
+    # for backwards-compatible behavior.
+!   threads = 50
+  
+    # Additional HTTP headers added to the web server responses.
+    # The headers are added to all responses, including those for the API.
+--- 673,679 ----
+    # threads are only created when needed due to incoming connections.
+    # The value 0 means the number of threads is 50 (as per default settings of CivetWeb)
+    # for backwards-compatible behavior.
+!   threads = 4 ### CHANGED, default = 50
+  
+    # Additional HTTP headers added to the web server responses.
+    # The headers are added to all responses, including those for the API.
+***************
+
+*** 1025,1031 ****
+    #
+    # Possible values are:
+    #     array of valid dnsmasq config line options
+!   dnsmasq_lines = []
+  
+    # Log additional information about queries and replies to pihole.log
+    # When this setting is enabled, the log has extra information at the start of each
+--- 1027,1035 ----
+    #
+    # Possible values are:
+    #     array of valid dnsmasq config line options
+!   dnsmasq_lines = [
+!     "except-interface=lo"
+!   ] ### CHANGED, default = []
+  
+    # Log additional information about queries and replies to pihole.log
+    # When this setting is enabled, the log has extra information at the start of each
+***************
+```
