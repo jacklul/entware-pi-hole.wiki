@@ -3,7 +3,7 @@
 The goal here is to run an on-router instance of PiHole, keep it as a separate virtual IP address, and enable quick switching back to either an external PiHole or built-in router DNS. The built-in router DNS will continue running, but will not be used.
 
 **0)** 
-Check your "DNS Director" tab on Asus web interface, capture your current settings as screenshots. Set "Global Redirection" to "Router", hit "Apply".
+Check your "**DNS Director**" tab on Asus web interface, capture your current settings as screenshots. Set "**Global Redirection**" to "**Router**", hit "**Apply**".
 
 **1)** 
 Assuming you are running Entware on Asus Merlin, open AMTM from command line, and uninstall Diversion from menu (d, 6 from within Diversion) if it is currently running. Backup config first if you'd like (d, 8) before uninstalling for possible future use. Here we are reverting back to stock Merlin DNS server.
