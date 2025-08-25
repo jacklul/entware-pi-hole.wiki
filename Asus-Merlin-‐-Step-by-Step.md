@@ -67,7 +67,7 @@ pihole setpassword
 Open PiHole admin interface at 'http://192.168.1.20/admin/login'. See if it has any warnings. Examine any log messages in /opt/var/log/messages. Also check out log files in /opt/var/log/messages/pihole.
 
 **9)** 
-If it looks as if PiHole is running properly, go to "**DNS Director**" tab on Asus web interface. Enable it (set to ON). Set "**Global Redirection**" to "**User defined 1**", set "**User defined DNS 1**" to 192.168.1.20, hit "**Apply**". Try to go to a webpage on any connected device, and check that you are registering DNS hits in PiHole web interface ('http://192.168.1.20/admin/login'). If everything is good - you are done. Upon next reboot PiHole will start automatically.
+If it looks as if PiHole is running properly, go to "**DNS Director**" tab on Asus web interface. Enable it (set to ON). Set "**Global Redirection**" to "**User defined 1**", set "**User defined DNS 1**" to 192.168.1.20, hit "**Apply**". Try to go to a webpage on any connected device, and check that you are registering DNS hits in PiHole web interface ('http://192.168.1.20/admin/login'). If you choose, examine the pihole test info after running 'pihole -d' command and ensure that things make sense. If everything is good - you are done. Upon next reboot PiHole will start automatically.
 
 **Notes:**
 
