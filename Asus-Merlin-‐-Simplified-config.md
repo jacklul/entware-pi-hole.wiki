@@ -36,7 +36,8 @@ case "$1" in
             echo "Removed $ADDRESS from $INTERFACE"
         fi
     ;;
-esac```
+esac
+```
 Change script permissions : chmod 755 /opt/etc/init.d/S64extra-ip
 
 
