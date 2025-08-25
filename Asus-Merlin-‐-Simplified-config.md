@@ -14,7 +14,7 @@ The goal here is to run an on-router instance of PiHole, keep it as a separate v
 
 5) Create a script named /opt/etc/init.d/S64extra-ip , with these contents:
 
-#!/bin/sh
+'''#!/bin/sh
 
 ADDRESS=192.168.1.20/24
 INTERFACE=br0
@@ -39,7 +39,7 @@ case "$1" in
             echo "Removed $ADDRESS from $INTERFACE"
         fi
     ;;
-esac
+esac'''
 
 
 
