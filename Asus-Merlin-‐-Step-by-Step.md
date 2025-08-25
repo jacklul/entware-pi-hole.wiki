@@ -1,6 +1,6 @@
 ## These instructions are based on experience by @bibikalka1 on how to install and configure the PiHole on Asus Merlin router specifically around August 2025:
 
-The goal here is to run an on-router instance of PiHole, keep it as a separate virtual IP address, and enable quick switching back to either an external PiHole or built-in router DNS. The built-in router DNS will continue running, but will not be used.
+_The goal here is to run an on-router instance of PiHole, keep it as a separate virtual IP address, and enable quick switching back to either an external PiHole or built-in router DNS. The built-in router DNS will continue running, but will not be used._
 
 **0)** 
 Check your "**DNS Director**" tab on Asus web interface, capture your current settings as screenshots. Set "**Global Redirection**" to "**Router**", hit "**Apply**".
