@@ -38,7 +38,10 @@ case "$1" in
     ;;
 esac
 ```
-Change script permissions : chmod 755 /opt/etc/init.d/S64extra-ip
+Change script permissions : 
+```bash
+chmod 755 /opt/etc/init.d/S64extra-ip
+```
 
 6) All the required updates are going into '/opt/etc/pihole/pihole.toml' config file. Please see my default config, and my working config pihole.toml files. You can diff these 2, as well as your default config and my default config. Probably easiest to copy my working config as is, and replace the password via 'pihole setpassword'. You will need to replace every occurence of 192.168.1.20 with your designated PiHole address.
 
