@@ -63,7 +63,7 @@ To bypass PiHole for all devices, set "Global Redirection" back to "Router".
 If not using unbound, reconfigure pihole.toml back to the stock DNS server:
 ```bash
   upstreams = [
-    "127.0.0.1#53535"
+    "127.0.0.1#53"
   ] ### CHANGED, default = []
 ```
 
