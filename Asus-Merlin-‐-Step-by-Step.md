@@ -80,7 +80,7 @@ If not using unbound, reconfigure pihole.toml back to the stock DNS server:
   ] ### CHANGED, default = []
 ```
 
-If using an external PiHole instance (not on the router), change "**DNS Director**" "**Global Redirection**" to "**User defined 1**", set "**User defined DNS 1**" to the IP of this external PiHole server. Add external PiHole ethernet address to the table below, and set to "**No Redirection**". Hit "**Apply**".
+If using an external PiHole instance (not on the router), change "**DNS Director**" "**Global Redirection**" to "**User defined 1**", set "**User defined DNS 1**" to the IP of this external PiHole server. Add external PiHole ethernet address to the "**Client List**", and set to "**No Redirection**". Hit "**Apply**".
 
 **Differences (diff -c) between blank and final customized pihole.toml that are posted as separate Wiki pages:**
 ```bash
