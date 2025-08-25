@@ -45,10 +45,12 @@ Change script permissions : chmod 755 /opt/etc/init.d/S64extra-ip
 7) Change PiHole web server password, and try to start it:
 ```bash
 pihole setpassword
-/opt/etc/init.d/S64extra-ip
-/opt/etc/init.d/S65pihole-FTL
+/opt/etc/init.d/S64extra-ip start
+/opt/etc/init.d/S65pihole-FTL start
 ```
 
+8) Open 'http://192.168.1.20/admin/login'. See if it has any warnings. Examine any log messages in /opt/var/log/messages. Also check out log files in /opt/var/log/messages/pihole.
 
+9) If it looks as if PiHole is running properly, go to "DNS Director" tab on Asus web interface. Enable it (set to ON). Set "Global Redirection" to "User defined 1", set "User defined DNS 1" to 192.168.1.20, hit "Apply". Try to go to a webpage on any connected device, and check that you are registering hits in PiHole web interface ('http://192.168.1.20/admin/login').
 
 
