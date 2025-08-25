@@ -9,10 +9,10 @@ Check your "**DNS Director**" tab on Asus web interface, capture your current se
 Assuming you are running Entware on Asus Merlin, open AMTM from command line, and uninstall Diversion from menu (d, 6 from within Diversion) if it is currently running. Backup config first if you'd like (d, 8) before uninstalling for possible future use. Here we are reverting back to stock Merlin DNS server.
 
 **2)** 
-Follow instructions on how to install Entware version of PiHole after setting up the correct repository. Stop after the download [opkg update && opkg install pi-hole], don't start anything yet. After you install it you should have this file: /opt/etc/init.d/S65pihole-FTL
+Follow instructions on how to install Entware version of PiHole after setting up the correct repository. Stop after the download [_opkg update && opkg install pi-hole_], don't start anything yet. After you install it you should have this file: /opt/etc/init.d/S65pihole-FTL
 
 **3)** 
-Open AMTM again, install "unbound Manager". Hit "1" (update), hit "3" (start). Now you should have unbound running on 127.0.0.1:53535
+Open AMTM again, install "**unbound Manager**". Hit "1" (update), hit "3" (start). Now you should have unbound running on 127.0.0.1:53535
 
 **4)** 
 In the following, we'll assume your virtual IP for this PiHole instance is 192.168.1.20, ensure this value is outside of the DHCP range in LAN/DHCP Server page. With this IP we'll set up a new virtual IP, and make the PiHole service listen on 192.168.1.20:53
@@ -64,11 +64,11 @@ pihole setpassword
 Open 'http://192.168.1.20/admin/login'. See if it has any warnings. Examine any log messages in /opt/var/log/messages. Also check out log files in /opt/var/log/messages/pihole.
 
 **9)** 
-If it looks as if PiHole is running properly, go to "DNS Director" tab on Asus web interface. Enable it (set to ON). Set "Global Redirection" to "User defined 1", set "User defined DNS 1" to 192.168.1.20, hit "Apply". Try to go to a webpage on any connected device, and check that you are registering DNS hits in PiHole web interface ('http://192.168.1.20/admin/login'). If everything is good - you are done. Upon next reboot PiHole will start automatically.
+If it looks as if PiHole is running properly, go to "**DNS Director**" tab on Asus web interface. Enable it (set to ON). Set "**Global Redirection**" to "**User defined 1**", set "**User defined DNS 1**" to 192.168.1.20, hit "**Apply**". Try to go to a webpage on any connected device, and check that you are registering DNS hits in PiHole web interface ('http://192.168.1.20/admin/login'). If everything is good - you are done. Upon next reboot PiHole will start automatically.
 
 **Notes:**
 
-To bypass PiHole for all devices, set "Global Redirection" back to "Router".
+To bypass PiHole for all devices, set "**Global Redirection**" back to "**Router**".
 
 If not using unbound, reconfigure pihole.toml back to the stock DNS server:
 ```bash
@@ -77,7 +77,7 @@ If not using unbound, reconfigure pihole.toml back to the stock DNS server:
   ] ### CHANGED, default = []
 ```
 
-If using an external PiHole instance (not on the router), change "DNS Director" "Global Redirection" to "User defined 1", set "User defined DNS 1" to the IP of this external PiHole server. Add external PiHole ethernet address to the table below, and set to "No Redirection". Hit "Apply".
+If using an external PiHole instance (not on the router), change "**DNS Director**" "**Global Redirection**" to "**User defined 1**", set "**User defined DNS 1**" to the IP of this external PiHole server. Add external PiHole ethernet address to the table below, and set to "**No Redirection**". Hit "**Apply**".
 
 **Differences (diff -c) between blank and final customized pihole.toml that are posted as separate Wiki pages:**
 ```bash
