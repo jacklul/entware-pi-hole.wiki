@@ -4,9 +4,42 @@ The goal here is to run an on-router instance of PiHole, keep it as a separate v
 
 0) Check your "DNS Director" tab on Asus web interface, capture your current settings as screenshots. Set "Global Redirection" to "Router", hit "Apply".
 
-1) Assuming you are running Entware on Asus Merlin, open AMTM from command line, and uninstall Diversion from menu (d, 6 from within Diversion). Backup config first if you'd like (d, 8) before uninstalling for possible future use. Here we are reverting back to stock DNS server.
+1) Assuming you are running Entware on Asus Merlin, open AMTM from command line, and uninstall Diversion from menu (d, 6 from within Diversion). Backup config first if you'd like (d, 8) before uninstalling for possible future use. Here we are reverting back to stock Merlin DNS server.
 
 2) Follow instructions on how to install Entware version of PiHole after setting up the correct repository. Stop after the download [opkg update && opkg install pi-hole], don't start anything yet. After you install it you should have this file: /opt/etc/init.d/S65pihole-FTL
+
+3) Open AMTM again, install "unbound Manager". Hit "1" (update), hit "3" (start). Now you should have unbound running on 127.0.0.1:53535
+
+4) In the following, we'll assume your virtual IP for this PiHole instance is 192.168.1.20, ensure this value is outside of the DHCP range in LAN/DHCP Server page. With this IP we'll set up a new virtual IP, and make the PiHole service listen on 192.168.1.20:53
+
+5) Create a script named /opt/etc/init.d/S64extra-ip , with these contents:
+`#!/bin/sh
+
+ADDRESS=192.168.1.20/24
+INTERFACE=br0
+ENABLED=yes
+LABEL=br0:pihole
+
+case "$1" in
+    start|restart)
+        [ "$ENABLED" != "yes" ] && exit 0
+
+        if ! ip addr show dev "$INTERFACE" | grep -q "inet $ADDRESS "; then
+
+#            ip addr add "$ADDRESS" dev "$INTERFACE"
+            ip -4 addr add "$ADDRESS" brd + dev "$INTERFACE" label "$LABEL"
+            echo "Added $ADDRESS to $INTERFACE"
+        fi
+    ;;
+    stop|kill)
+        if ip addr show dev "$INTERFACE" | grep -q "inet $ADDRESS "; then
+#            ip addr delete "$ADDRESS" dev "$INTERFACE"
+            ip -4 addr delete "$ADDRESS" brd + dev "$INTERFACE" label "$LABEL"
+            echo "Removed $ADDRESS from $INTERFACE"
+        fi
+    ;;
+esac
+`
 
 
 
