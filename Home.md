@@ -1,1 +1,90 @@
-Welcome to the entware-pi-hole wiki!
+# Pi-hole for Entware wiki
+
+[<img src="./logo.png" height="150" />](https://github.com/jacklul/entware-pi-hole/wiki)
+
+**Table of contents:**
+
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Support](#support)
+- [Potential issues](#potential-issues)
+
+---
+
+## Requirements
+
+- Obviously your device must support [Entware](https://github.com/Entware/Entware)
+- Your device's CPU must support one of these architectures: **AArch64, ARMv7, x86_64**
+- You will need around **100-150 MB** of free memory to run this
+  - Around **50 MB** for the daemon and **50-100 MB** more to be able to update the gravity database
+  - Memory requirements increase as you add more blocklists
+- Swap file is highly **recommended**
+
+## Installation
+
+> [!NOTE]
+> For device-specific guides check the sidebar!
+
+1. Install Entware first - check [their wiki](https://github.com/Entware/Entware/wiki) for instructions
+
+2. Add this repository to your `opkg.conf` configuration:
+
+```bash
+src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
+# see the table below for full repository URLs
+```
+
+| Architecture    | Repository URL                                              |
+|:---------------:|:-----------------------------------------------------------:|
+| AArch64         | https://jacklul.github.io/entware-pi-hole/aarch64-k3.10/    |
+| ARMv7           | https://jacklul.github.io/entware-pi-hole/armv7sf-k3.2/     |
+| x86_64          | https://jacklul.github.io/entware-pi-hole/x64-k3.2/         |
+
+3. Install the package: `opkg update && opkg install pi-hole`
+
+4. Add `pihole` system user, preferably without a shell.  
+   There is no universal way to do this so you will have to figue it out.
+    - This can be as simple as `useradd --system --no-create-home --shell /usr/sbin/nologin pihole` but on most embedded devices this will not persist after reboot.
+    - As a fallback, the init script will start the service as the user `nobody`, please note that this not an officially supported method of running and some issues may occur.
+
+**To start Pi-hole run: `/opt/etc/init.d/S65pihole-FTL start`**
+
+## Configuration
+
+For configuration, please consult [official Pi-hole documentation](https://docs.pi-hole.net).
+
+## Support
+
+- [Issue tracker](https://github.com/jacklul/entware-pi-hole/issues)
+- [SNBForums thread](https://www.snbforums.com/threads/pi-hole-directly-on-the-router-yes.90719/) (mainly for ASUS routers)
+
+Because how different each device can be I won't be able to help with every issue that can be device-specific but feel free to report them anyway.
+
+## Potential issues
+
+### Ports conflict
+
+Pi-hole tries to bind on ports **53, 80/8080 and 443/8443** by default which may be in use by your device's firmware.  
+If `pihole-FTL` service fails to start check the log files in `/opt/var/log/pihole` to figure out which ports to change in `/opt/etc/pihole/pihole.toml`.
+
+Change the ports to something that will be less likely used:
+
+```sh
+/opt/bin/pihole-FTL --config dns.port 5053
+/opt/bin/pihole-FTL --config webserver.port "5080,5443s"
+```
+
+### NTP sync conflict
+
+Pi-hole comes with NTP synchronization feature enabled by default which <ins>may interfere with the one included in your device's firmware</ins>, the best solution is to disable it:
+
+```sh
+/opt/bin/pihole-FTL --config ntp.ipv4.active false
+/opt/bin/pihole-FTL --config ntp.ipv6.active false
+/opt/bin/pihole-FTL --config ntp.sync.active false
+```
+
+### `pi.hole` domain not opening Pi-hole's web UI
+
+Most embedded devices already run their web server on port 80 so you will not be able to use [pi.hole](http://pi.hole) to access Pi-hole's web UI, the solution for this is to [create a dedicated IP address for the Pi-hole's webserver to listen on](./Using-dedicated-IP-for-the-web-UI).

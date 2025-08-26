@@ -1,13 +1,13 @@
-**This guide will configure the firmware’s DNS resolver to forward queries to Pi-hole.**
+**This guide will configure the firmware’s DNS resolver to forward queries to Pi-hole.**  
+**This method utilizes scripts from [jacklul/asuswrt-scripts](https://github.com/jacklul/asuswrt-scripts) repository.**  
 
-This method utilizes scripts from [jacklul/asuswrt-scripts](https://github.com/jacklul/asuswrt-scripts) repository.  
+1. Install main startup script: https://github.com/jacklul/asuswrt-scripts#installation   
+**Read the warning carefully and apply [mentioned workaround](https://github.com/jacklul/asuswrt-scripts/tree/master/asusware-usbmount) when needed.**
 
-Install main startup script: https://github.com/jacklul/asuswrt-scripts#installation   
-Read the warning carefully and apply [mentioned workaround](https://github.com/jacklul/asuswrt-scripts/tree/master/asusware-usbmount) when needed.
-
-Install required scripts:
+2. Install required scripts:
 
 ```sh
+# hotplug-event.sh and service-event.sh are optional but they improve reliability of the setup
 curl -fsSL "https://raw.githubusercontent.com/jacklul/asuswrt-scripts/master/scripts/entware.sh" -o /jffs/scripts/entware.sh
 curl -fsSL "https://raw.githubusercontent.com/jacklul/asuswrt-scripts/master/scripts/custom-configs.sh" -o /jffs/scripts/custom-configs.sh
 curl -fsSL "https://raw.githubusercontent.com/jacklul/asuswrt-scripts/master/scripts/hotplug-event.sh" -o /jffs/scripts/hotplug-event.sh
@@ -15,29 +15,28 @@ curl -fsSL "https://raw.githubusercontent.com/jacklul/asuswrt-scripts/master/scr
 chmod +x /jffs/scripts/*.sh
 ```
 
-Plug your USB storage to your router if you didn't already.
+3. Plug your USB storage to your router if you didn't already.
 
-Install **Entware**:
+4. Install **Entware**:
 
 ```sh
 /jffs/scripts/entware.sh install /tmp/mnt/sda
-# replace /tmp/mnt/sda with the actual path to mounted storage!
+# replace /tmp/mnt/sda with the actual path to your mounted storage!
 ```
 
-**Optional but recommended:** Add `pihole` user in **USB Application -> Servers Center -> Samba**.
+5. Add `pihole` user in **USB Application -> Servers Center -> Samba**.
 
-Install **Pi-hole** package: https://github.com/jacklul/entware-pi-hole#installation
+6. Install **Pi-hole** package: https://github.com/jacklul/entware-pi-hole/wiki#installation  
+    _During the installation a random password will be generated for the web UI, you can change it with `pihole setpassword` command later._
 
-_During the installation a random password will be generated for the web UI, you can change it with `pihole setpassword` command later._
-
-Create `/jffs/scripts/dnsmasq.postconf`:
+7. Create `/jffs/scripts/dnsmasq.postconf`:
 
 ```bash
 #!/bin/sh
 
 [ -z "$1" ] && exit 1
 
-# Make sure Pi-hole binary exists and is running on the expected port
+# Make sure Pi-hole binary exists and the server is running on the expected port
 # This IF condition is optional, you can get rid of it if you wish but
 # until Pi-hole starts you might have no DNS resolution available
 if [ -f /opt/bin/pihole-FTL ] && netstat -tulnp | grep -Fq "127.0.0.1:5053"; then
@@ -93,6 +92,8 @@ EOF
     fi
 
     # Make sure system uses Pi-hole for DNS requests
+    # This is optional, you can skip it if you don't want
+    # software installed on the router to query Pi-hole
     resolvconf="$(readlink -f /etc/resolv.conf)"
     if ! head -n 1 "$resolvconf" | grep -q "^nameserver 127.0.0.1"; then
         sed '/127.0.0.1/d' -i "$resolvconf"
@@ -101,10 +102,12 @@ EOF
 fi
 ```
 
-Make it executable - `chmod +x /jffs/scripts/dnsmasq.postconf`.
+8. Make it executable - `chmod +x /jffs/scripts/dnsmasq.postconf`
 
-Create `/opt/etc/init.d/S95restart-dnsmasq`:
-```shell
+9. Create `/opt/etc/init.d/S95restart-dnsmasq`:  
+    _If you decided to remove the IF condition in `dnsmasq.postconf` then you don't need this service script and can skip this step._
+
+```sh
 #!/bin/sh
 # Restart Dnsmasq so that the changes from dnsmasq.postconf can apply
 
@@ -121,9 +124,10 @@ case "$1" in
 esac
 ```
 
-Make it executable - `chmod +x /opt/etc/init.d/S95restart-dnsmasq`.
+10. Make it executable - `chmod +x /opt/etc/init.d/S95restart-dnsmasq`
 
-Edit `/opt/etc/pihole/pihole.toml` and modify:
+11. Edit `/opt/etc/pihole/pihole.toml` and modify:  
+    _Change `192.168.1.0/24` to match your LAN network and `lan` to match your LAN domain name._
 
 ```toml
 [dns]
@@ -136,6 +140,7 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
 
 [webserver]
   port = "5080,[::]:5080,5443s,[::]:5443s"
+# entries with [::] can be skipped if you don't use IPv6 locally
 
 [misc]
   dnsmasq_lines = [
@@ -144,33 +149,33 @@ Edit `/opt/etc/pihole/pihole.toml` and modify:
   ]
 ```
 
-Change `192.168.1.0/24` to match your LAN network and `lan` to match your LAN domain name.
+> [!NOTE]
+> It is also recommended to disable NTP feature to prevent it from interfering with firmware time sync:
+>
+> ```toml
+> [ntp.ipv4]
+>   active = false
+> 
+> [ntp.ipv6]
+>   active = false
+> 
+> [ntp.sync]
+>   active = false
+> ```
 
-It is also recommended to disable NTP feature to prevent it from interfering with firmware time sync:
+12. In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
+    You should also disable `Forward local domain queries to upstream DNS` in **WAN -> Internet Connection** as it can create a DNS loop with `dns.revServers` set.
 
-```toml
-[ntp.ipv4]
-  active = false
-
-[ntp.ipv6]
-  active = false
-
-[ntp.sync]
-  active = false
-```
-
-In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
-You should also disable `Forward local domain queries to upstream DNS` in **WAN -> Internet Connection**.
-
-Start everything up:
+13.  Start everything up:
 
 ```sh
 /jffs/scripts/hotplug-event.sh start
 /jffs/scripts/service-event.sh start
 /jffs/scripts/custom-configs.sh start
 /opt/etc/init.d/S65pihole-FTL start
+# wait for like 10 seconds to let the pihole-FTL fully start
 service restart_dnsmasq
 /jffs/scripts/custom-configs.sh run
 ```
 
-Access **Pi-hole**'s web UI at `asusrouter.com:5080` or `asusrouter.com:5443`.
+14. Access **Pi-hole**'s web UI at `asusrouter.com:5080` or `asusrouter.com:5443`.

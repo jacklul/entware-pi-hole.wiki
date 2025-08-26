@@ -10,7 +10,7 @@ Assuming you are running Entware on Asus Merlin, open AMTM from command line, an
 
 **2)** 
 Follow instructions on how to install Entware version of PiHole after setting up the correct repository:
-https://github.com/jacklul/entware-pi-hole#installation
+https://github.com/jacklul/entware-pi-hole/wiki#installation
 
 Stop after the install step [_opkg update && opkg install pi-hole_], don't start anything yet. After you install it you should have this file: /opt/etc/init.d/S65pihole-FTL
 

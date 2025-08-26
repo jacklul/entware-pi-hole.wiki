@@ -1,7 +1,9 @@
-Install **Unbound** - `opkg install unbound-daemon`.  
-_Asuswrt-Merlin users - installing **Unbound Manager** from [amtm](https://diversion.ch/amtm.html) might be easier, skip to **pihole.toml** part below and replace port **5335** with **53535**._
+> [!NOTE]
+> On Asuswrt-Merlin installing **Unbound Manager** from [amtm](https://diversion.ch/amtm.html) might be more convenient - skip to **step 5** and replace port **5335** with **53535**.
 
-Create new `/opt/etc/unbound/unbound.conf`:
+1. Install **Unbound** - `opkg install unbound-daemon`.
+
+2. Create new `/opt/etc/unbound/unbound.conf`:
 
 ```conf
 # This configuration is based on:
@@ -167,7 +169,7 @@ auth-zone:
     zonefile: "/opt/var/lib/unbound/root.zone"
 ```
 
-Create `/opt/var/lib/unbound` and set correct permissions:
+3. Create `/opt/var/lib/unbound` and set correct permissions:
 
 ```bash
 mkdir -pm 755 /opt/var/lib/unbound
@@ -176,9 +178,9 @@ chown -R nobody:nobody /opt/var/lib/unbound
 
 **If you wish to use external root hints file or enable DNSSEC then check the instructions within the config file.**
 
-Start **Unbound** service - `/opt/etc/init.d/S61unbound start`.
+4. Start **Unbound** service - `/opt/etc/init.d/S61unbound start`.
 
-Modify `/opt/etc/pihole/pihole.toml`:
+5. Modify `/opt/etc/pihole/pihole.toml`:
 
 ```toml
 [dns]
@@ -187,4 +189,4 @@ Modify `/opt/etc/pihole/pihole.toml`:
   ]
 ```
 
-**Pi-hole** should detect the changes in the config file and restart itself but in case it didn't run `/opt/etc/init.d/S65pihole-FTL restart`.
+6. **Pi-hole** should detect the changes in the config file and restart itself but in case it didn't run `/opt/etc/init.d/S65pihole-FTL restart`.
