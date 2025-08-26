@@ -1,5 +1,5 @@
 Install **Unbound** - `opkg install unbound-daemon`.  
-_Asuswrt-Merlin users - installing **Unbound Manager** from [amtm](https://diversion.ch/amtm.html) might be easier, replace port **5335** with **53535** in **pihole.toml** below in that case._
+_Asuswrt-Merlin users - installing **Unbound Manager** from [amtm](https://diversion.ch/amtm.html) might be easier, skip to **pihole.toml** part below and replace port **5335** with **53535**._
 
 Create new `/opt/etc/unbound/unbound.conf`:
 
