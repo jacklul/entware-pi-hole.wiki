@@ -48,7 +48,7 @@ src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
     - This can be as simple as `useradd --system --no-create-home --shell /usr/sbin/nologin pihole` but on most embedded devices this will not persist after reboot.
     - As a fallback, the init script will start the service as the user `nobody`, please note that this not an officially supported method of running and some issues may occur.
 
-**To start Pi-hole run: `/opt/etc/init.d/S65pihole-FTL start`**
+**To start the Pi-hole service run: `/opt/etc/init.d/S65pihole-FTL start`**
 
 ## Configuration
 
