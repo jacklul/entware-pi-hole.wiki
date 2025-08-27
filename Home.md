@@ -28,14 +28,14 @@
 
 1. Install Entware first - check [their wiki](https://github.com/Entware/Entware/wiki) for instructions
 
-2. Add this repository to your `opkg.conf` configuration:
+2. Add this repository to `/opt/etc/opkg.conf` by appending the following line:
 
 ```bash
 src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
-# see the table below for full repository URLs
+# see the table below for available values
 ```
 
-| Architecture    | Repository URL                                              |
+| Architecture    | URL                                              |
 |:---------------:|:-----------------------------------------------------------:|
 | AArch64         | https://jacklul.github.io/entware-pi-hole/aarch64-k3.10/    |
 | ARMv7           | https://jacklul.github.io/entware-pi-hole/armv7sf-k3.2/     |
