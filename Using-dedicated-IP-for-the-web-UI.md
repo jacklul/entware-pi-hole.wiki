@@ -64,8 +64,7 @@ esac
       IPv4 = "192.168.1.254"
 
 [webserver]
-  port = "127.0.0.1:5080,192.168.1.254:80,192.168.1.254:443s"
-  # 127.0.0.1:5080 is required by some operations in 'pihole' command (API)
+  port = "192.168.1.254:80,192.168.1.254:443s"
 ```
 
 4. **Pi-hole** should detect the changes in the config file and restart itself but in case it didn't run `/opt/etc/init.d/S65pihole-FTL restart`.
