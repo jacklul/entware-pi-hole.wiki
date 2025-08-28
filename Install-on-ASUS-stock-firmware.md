@@ -139,8 +139,7 @@ esac
   ]
 
 [webserver]
-  port = "5080,[::]:5080,5443s,[::]:5443s"
-# entries with [::] can be skipped if you don't use IPv6 locally
+  port = "5080,5443s"
 
 [misc]
   dnsmasq_lines = [
