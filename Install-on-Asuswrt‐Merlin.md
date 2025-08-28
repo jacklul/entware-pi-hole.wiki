@@ -74,3 +74,5 @@ service restart_dnsmasq
 ```
 
 9. Access **Pi-hole**'s web UI at `asusrouter.com:5080` or `asusrouter.com:5443`.
+
+To make [pi.hole](http://pi.hole) domain work, please see [this guide](./Using-dedicated-IP-for-the-web-UI).
