@@ -52,7 +52,7 @@ src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
 
 ## Configuration
 
-For configuration, please consult [official Pi-hole documentation](https://docs.pi-hole.net).
+For configuration, please consult [official Pi-hole documentation](https://docs.pi-hole.net/main/post-install/).
 
 ## Support
 
