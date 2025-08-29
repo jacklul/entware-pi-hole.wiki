@@ -21,7 +21,7 @@ Open AMTM again, install "**unbound Manager**". Hit "1" (update), hit "3" (start
 In the following, we'll assume your virtual IP for this PiHole instance is 192.168.1.20, ensure this value is outside of the DHCP range in LAN/DHCP Server page. With this IP we'll set up a new virtual IP, and make the PiHole service listen on 192.168.1.20:53
 
 **5)** 
-Create a script named '/opt/etc/init.d/S64extra-ip' , with these contents while replacing 192.168.1.20 in ADDRESS with the one you want to use for PiHole:
+Create a script named '/opt/etc/init.d/S64extra-ip' , with these contents while replacing 192.168.1.20 in ADDRESS with the one you want to use for PiHole - script is also available [here](https://raw.githubusercontent.com/bibikalka1/Asus_Merlin_misc/refs/heads/main/pi-hole/S64extra-ip)
 
 ```bash
 #!/bin/sh
@@ -53,7 +53,7 @@ chmod 755 /opt/etc/init.d/S64extra-ip
 ```
 
 **6)** 
-All the required updates are going into '/opt/etc/pihole/pihole.toml' config file. Please see my incoming blank config, and my final customized config pihole.toml files that were uploaded as separate Wiki pages. You can diff these 2, as well as your default config and my default config. Probably easiest to copy my working config as is, and replace the password via 'pihole setpassword'. You will need to replace every occurence of 192.168.1.20 with your designated PiHole address.
+All the required updates are going into '/opt/etc/pihole/pihole.toml' config file. Please see my original config created right after Pi-Hole install - [pihole_orig.toml](https://raw.githubusercontent.com/bibikalka1/Asus_Merlin_misc/refs/heads/main/pi-hole/pihole_orig.toml), and my final customized config for a separate Pi-Hole instance [pihole_separate.toml](https://raw.githubusercontent.com/bibikalka1/Asus_Merlin_misc/refs/heads/main/pi-hole/pihole_separate.toml). You can download and diff these 2, as well as your original config and my original config [pihole_orig.toml]. Probably easiest to copy my working config as is, and replace the password via 'pihole setpassword'. You will need to replace every occurence of 192.168.1.20 with your designated PiHole address.
 
 **7)** 
 Change PiHole web server password, and try to start PiHole manually:
@@ -84,8 +84,8 @@ If using an external PiHole instance (not on the router), change "**DNS Director
 
 **Differences (diff -c) between blank and final customized pihole.toml that are posted as separate Wiki pages:**
 ```bash
-*** pihole.toml_o	2025-08-11 16:21:40.000000000 -0500
---- pihole.toml	2025-08-25 16:06:49.719632891 -0500
+*** pihole_orig.toml	2025-08-11 16:21:40.000000000 -0500
+--- pihole_separate.toml	2025-08-25 16:06:49.719632891 -0500
 ***************
 
 *** 9,15 ****
