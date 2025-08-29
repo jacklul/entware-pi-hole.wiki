@@ -53,7 +53,7 @@ chmod 755 /opt/etc/init.d/S64extra-ip
 ```
 
 **6)** 
-All the required updates are going into '/opt/etc/pihole/pihole.toml' config file. Please see my original config created right after Pi-Hole install - [pihole_orig.toml](https://raw.githubusercontent.com/bibikalka1/Asus_Merlin_misc/refs/heads/main/pi-hole/pihole_orig.toml), and my final customized config for a separate Pi-Hole instance [pihole_separate.toml](https://raw.githubusercontent.com/bibikalka1/Asus_Merlin_misc/refs/heads/main/pi-hole/pihole_separate.toml). You can download and diff these 2, as well as your original config and my original config [pihole_orig.toml]. Probably easiest to copy my working config as is, and replace the password via 'pihole setpassword'. You will need to replace every occurence of 192.168.1.20 with your designated PiHole address.
+All the required updates are going into '/opt/etc/pihole/pihole.toml' config file. Please see my original config created automatically during Pi-Hole install - [pihole_orig.toml](https://raw.githubusercontent.com/bibikalka1/Asus_Merlin_misc/refs/heads/main/pi-hole/pihole_orig.toml), and my final customized config for a separate Pi-Hole instance [pihole_separate.toml](https://raw.githubusercontent.com/bibikalka1/Asus_Merlin_misc/refs/heads/main/pi-hole/pihole_separate.toml). You can download and diff these 2, as well as your original config and my original config [pihole_orig.toml]. Probably easiest to copy my working config as is, and replace the password via 'pihole setpassword'. You will need to replace every occurence of 192.168.1.20 with your designated PiHole address.
 
 **7)** 
 Change PiHole web server password, and try to start PiHole manually:
