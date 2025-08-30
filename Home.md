@@ -65,7 +65,7 @@ Because how different each device can be I won't be able to help with every issu
 
 ### Ports conflict
 
-Pi-hole tries to bind on ports **53, 80/8080 and 443/8443** by default which may be in use by your device's firmware.  
+Pi-hole tries to bind on ports **53, 80 and 443** by default which may be in use by your device's firmware.  
 If `pihole-FTL` service fails to start check the log files in `/opt/var/log/pihole` to figure out which ports to change in `/opt/etc/pihole/pihole.toml`.
 
 Change the ports to something that will be less likely used:
