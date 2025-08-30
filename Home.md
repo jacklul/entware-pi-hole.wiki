@@ -54,6 +54,33 @@ src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
 
 For configuration, please consult [official Pi-hole documentation](https://docs.pi-hole.net/main/post-install/).
 
+### Recommendations
+
+I recommend the following changes to the default configuration:
+
+```toml
+# Disable query logging to pihole.log file to reduce writes to the storage
+[dns]
+  queryLogging = true
+
+# Disable NTP features - see "Potential issues" section below!
+[ntp]
+  [ntp.ipv4]
+    active = false # Disable IPv4 NTP server
+  [ntp.ipv6]
+    active = false # Disable IPv6 NTP server
+  [ntp.sync]
+    active = false # Disable NTP synchronization
+
+# Reduce the maximum number of days to keep the queries in the database to reduce database size
+[database]
+  maxDBdays = 31
+
+# Reduce the maximum number of threads for the webserver to reduce memory usage
+[webserver]
+  threads = 10
+```
+
 ## Support
 
 - [Issue tracker](https://github.com/jacklul/entware-pi-hole/issues)
