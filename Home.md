@@ -56,14 +56,14 @@ For configuration, please consult [official Pi-hole documentation](https://docs.
 
 ### Recommendations
 
-I recommend the following changes to the default configuration in `/opt/etc/pihole/pihole.toml`:
+I recommend the following changes in `/opt/etc/pihole/pihole.toml`:
 
 ```toml
-# Disable query logging to pihole.log file to reduce writes to the storage
+# Disable query logging to pihole.log file to reduce the writes
 [dns]
   queryLogging = true
 
-# Disable NTP features as it may interfere with firmware time sync
+# Disable NTP features as they may interfere with firmware time sync
 [ntp]
   [ntp.ipv4]
     active = false # Disable IPv4 NTP server
