@@ -7,8 +7,12 @@
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Configuration](#configuration)
+  - [Recommendations](#recommendations)
 - [Support](#support)
 - [Potential issues](#potential-issues)
+  - [Ports conflict](#ports-conflict)
+  - [NTP sync conflict](#ntp-sync-conflict)
+  - [`pi.hole` domain not opening Pi-hole's web UI](#pihole-domain-not-opening-pi-holes-web-ui)
 
 ---
 
