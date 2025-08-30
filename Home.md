@@ -63,7 +63,7 @@ I recommend the following changes to the default configuration:
 [dns]
   queryLogging = true
 
-# Disable NTP features - see "Potential issues" section below!
+# Disable NTP features as it may interfere with firmware time sync
 [ntp]
   [ntp.ipv4]
     active = false # Disable IPv4 NTP server
