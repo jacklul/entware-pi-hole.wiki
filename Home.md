@@ -44,7 +44,7 @@ src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
 3. Install the package: `opkg update && opkg install pi-hole`
 
 4. Add `pihole` system user, preferably without a shell.  
-   There is no universal way to do this so you will have to figue it out.
+   There is no universal way to do this so you will have to figure it out.
     - This can be as simple as `useradd --system --no-create-home --shell /usr/sbin/nologin pihole` but on most embedded devices this will not persist after reboot.
     - As a fallback, the init script will start the service as the user `nobody`, please note that this not an officially supported method of running and some issues may occur.
 
