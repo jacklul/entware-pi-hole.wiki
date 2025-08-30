@@ -50,18 +50,7 @@ fi
 ```
 
 > [!NOTE]
-> It is also recommended to disable NTP feature to prevent it from interfering with firmware time sync:
->
-> ```toml
-> [ntp.ipv4]
->   active = false
-> 
-> [ntp.ipv6]
->   active = false
-> 
-> [ntp.sync]
->   active = false
-> ```
+> **It is also recommended to apply settings from [this section](https://github.com/jacklul/entware-pi-hole/wiki#recommendations).**
 
 7. In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
     You should also disable `Forward local domain queries to upstream DNS` in **WAN -> Internet Connection** as it can create a DNS loop `dns.revServers` set.
