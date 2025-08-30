@@ -56,7 +56,7 @@ For configuration, please consult [official Pi-hole documentation](https://docs.
 
 ### Recommendations
 
-I recommend the following changes to the default configuration:
+I recommend the following changes to the default configuration in `/opt/etc/pihole/pihole.toml`:
 
 ```toml
 # Disable query logging to pihole.log file to reduce writes to the storage
