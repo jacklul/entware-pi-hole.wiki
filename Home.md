@@ -60,7 +60,7 @@ For configuration, please consult [official Pi-hole documentation](https://docs.
 
 ### Recommendations
 
-I recommend the following changes in `/opt/etc/pihole/pihole.toml`:
+The following changes in `/opt/etc/pihole/pihole.toml` are recommended:
 
 ```toml
 # Disable query logging to pihole.log file to reduce the writes
