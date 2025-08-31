@@ -38,9 +38,9 @@ fi
 
 ```toml
 [dns]
-  upstreams = [ # We are using Cloudflare servers as upstreams here, you can change this to whatever servers you like
-    "1.1.1.1",
-    "1.0.0.1"
+  upstreams = [ 
+    "1.1.1.1",  # As an example we are using Cloudflare DNS servers here
+    "1.0.0.1"   # This can be changed in the web UI -> Settings -> DNS
   ]
   port = 53
   interface = ""
