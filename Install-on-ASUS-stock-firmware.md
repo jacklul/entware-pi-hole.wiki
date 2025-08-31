@@ -131,6 +131,10 @@ esac
 
 ```toml
 [dns]
+  upstreams = [ # We are using Cloudflare servers as upstreams here, you can change this to whatever servers you like
+    "1.1.1.1",
+    "1.0.0.1"
+  ]
   port = 5053
   interface = "lo"
   listeningMode = "BIND"
