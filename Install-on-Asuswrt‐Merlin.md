@@ -38,6 +38,10 @@ fi
 
 ```toml
 [dns]
+  upstreams = [ # We are using Cloudflare servers as upstreams here, you can change this to whatever servers you like
+    "1.1.1.1",
+    "1.0.0.1"
+  ]
   port = 53
   interface = ""
   listeningMode = "LOCAL" # set to 'ALL' if VPN clients can't access Pi-hole DNS, ensure firewall blocks public access to the port set above
