@@ -40,7 +40,7 @@ fi
 [dns]
   port = 53
   interface = ""
-  listeningMode = "LOCAL" # can also be set to 'ALL' but make sure firewall doesn't allow public access to port above
+  listeningMode = "LOCAL" # set this to 'ALL' if VPN clients can't access Pi-hole DNS, make sure firewall doesn't allow public access to the port above
   revServers = [
     "true,192.168.1.0/24,127.0.0.1#8053,lan"
   ]
@@ -61,6 +61,10 @@ fi
 service restart_dnsmasq
 /opt/etc/init.d/S65pihole-FTL start
 ```
+
+> [!NOTE]
+> It is possible that you will see **"dnsmasq warning: using interface lo instead"** in Pi-hole's web interface and `FTL.log` - it can be safely ignored as it only indicates that one of the interfaces is either virtual or is labeled.  
+> In this particular case it will be **lo:0** created by ASUS firmware.
 
 9. Access **Pi-hole**'s web UI at `asusrouter.com:5080` or `asusrouter.com:5443`.
 
