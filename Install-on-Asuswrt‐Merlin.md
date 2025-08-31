@@ -40,7 +40,7 @@ fi
 [dns]
   port = 53
   interface = ""
-  listeningMode = "LOCAL" # set this to 'ALL' if VPN clients can't access Pi-hole DNS, make sure firewall doesn't allow public access to the port above
+  listeningMode = "LOCAL" # set to 'ALL' if VPN clients can't access Pi-hole DNS, ensure firewall blocks public access to the port set above
   revServers = [
     "true,192.168.1.0/24,127.0.0.1#8053,lan"
   ]
