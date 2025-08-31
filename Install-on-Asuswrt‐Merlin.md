@@ -63,7 +63,7 @@ service restart_dnsmasq
 ```
 
 > [!NOTE]
-> It is possible that you will see **"dnsmasq warning: using interface lo instead"** in Pi-hole's web interface and `FTL.log` - it can be safely ignored as it only indicates that one of the interfaces is either virtual or is labeled.  
+> It is possible that you will see **"dnsmasq warning: using interface lo instead"** in Pi-hole's web interface and `FTL.log` - it can be safely ignored as it only indicates that one of the interfaces is either virtual or labeled.  
 > In this particular case it will be **lo:0** created by ASUS firmware.
 
 9. Access **Pi-hole**'s web UI at `asusrouter.com:5080` or `asusrouter.com:5443`.
