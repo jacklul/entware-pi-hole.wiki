@@ -131,7 +131,7 @@ esac
 
 ```toml
 [dns]
-  upstreams = [ # Use Cloudflare as an example here, this can be changed in the web UI -> Settings -> DNS
+  upstreams = [ # Cloudflare servers as an example here, this can be changed in the web UI -> Settings -> DNS
     "1.1.1.1",
     "1.0.0.1"
   ]
