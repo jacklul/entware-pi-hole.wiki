@@ -65,7 +65,7 @@ I recommend the following changes in `/opt/etc/pihole/pihole.toml`:
 ```toml
 # Disable query logging to pihole.log file to reduce the writes
 [dns]
-  queryLogging = true
+  queryLogging = false
 
 # Disable NTP features as they may interfere with firmware time sync
 [ntp]
