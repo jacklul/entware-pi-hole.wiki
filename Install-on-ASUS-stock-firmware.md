@@ -131,9 +131,9 @@ esac
 
 ```toml
 [dns]
-  upstreams = [ # Cloudflare servers as an example here, this can be changed in the web UI -> Settings -> DNS
-    "1.1.1.1",
-    "1.0.0.1"
+  upstreams = [ 
+    "1.1.1.1",  # As an example we are using Cloudflare DNS servers here
+    "1.0.0.1"   # This can be changed in the web UI -> Settings -> DNS
   ]
   port = 5053
   interface = "lo"
