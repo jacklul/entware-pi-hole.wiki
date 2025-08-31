@@ -108,7 +108,7 @@ Change the ports to something that will be less likely used:
 
 ### NTP sync conflict
 
-Pi-hole comes with time synchronization feature enabled by default which <ins>may interfere with the one included in your device's firmware</ins>, the best solution is to disable it:
+Pi-hole comes with NTP server and time synchronization feature enabled by default which <ins>may interfere with the one included in your device's firmware</ins>, the best solution is to disable those:
 
 ```sh
 /opt/bin/pihole-FTL --config ntp.ipv4.active false
