@@ -181,6 +181,7 @@ chown -R nobody:nobody /opt/var/lib/unbound
 4. Start **Unbound** service - `/opt/etc/init.d/S61unbound start`.
 
 5. Modify `/opt/etc/pihole/pihole.toml`:
+    _This can also be set through the web interface in `Settings -> DNS`._
 
 ```toml
 [dns]

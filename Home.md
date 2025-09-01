@@ -12,7 +12,8 @@
 - [Potential issues](#potential-issues)
   - [Ports conflict](#ports-conflict)
   - [NTP sync conflict](#ntp-sync-conflict)
-  - [`pi.hole` domain not opening Pi-hole's web UI](#pihole-domain-not-opening-pi-holes-web-ui)
+  - [`pi.hole` domain not opening Pi-hole's web interface](#pihole-domain-not-opening-pi-holes-web-interface)
+  - [`dnsmasq warning: using interface X instead`](#dnsmasq-warning-using-interface-x-instead)
 
 ---
 
@@ -27,12 +28,16 @@
 
 ## Installation
 
+> [!WARNING]
+> Pi-hole is normally installed through an official installer, unfortunately there is no way to make it compatible with Entware and with every device.  
+> Installing this package <ins>does not run the official installer</ins>, so a lot of things the installer would normally do are set to defaults or must be done manually.
+
 > [!NOTE]
-> For device-specific guides check the sidebar!
+> For device and firmware specific guides please check the sidebar!
 
 1. Install Entware first - check [their wiki](https://github.com/Entware/Entware/wiki) for instructions
 
-2. Add this repository to `/opt/etc/opkg.conf` by appending the following line:
+2. Add this repository to OPKG configuration by appending the following line to `/opt/etc/opkg.conf`:
 
 ```bash
 src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
@@ -48,22 +53,25 @@ src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
 3. Install the package: `opkg update && opkg install pi-hole`
 
 4. Add `pihole` system user, preferably without a shell.  
-   There is no universal way to do this so you will have to figure it out.
-    - This can be as simple as `useradd --system --no-create-home --shell /usr/sbin/nologin pihole` but on most embedded devices this will not persist after reboot.
-    - As a fallback, the init script will start the service as the user `nobody`, please note that this not an officially supported method of running and some issues may occur.
+   **There is no universal way to do this so you will have to figure it out.**
+    - This can be as simple as `useradd --system --no-create-home --shell /usr/sbin/nologin pihole` but on most embedded devices this will not persist after a reboot.
+    - As a fallback, the init script will start the service as the user `nobody`, please note that this not an officially supported method and some issues may occur.
 
-**To start the Pi-hole service run: `/opt/etc/init.d/S65pihole-FTL start`**
+**To start the Pi-hole service run: `/opt/etc/init.d/S65pihole-FTL start`**  
+_If the [default ports are taken](#ports-conflict) then the service will fail to start._
 
 ## Configuration
 
-For configuration, please consult [official Pi-hole documentation](https://docs.pi-hole.net/main/post-install/).
+After successfully starting the service and gaining access to the web interface go to `Settings -> DNS` section and configure your **upstream DNS servers** and **DNS domain settings**, there are also few more options there which depend on your preference.
+
+Please consult [official Pi-hole documentation](https://docs.pi-hole.net/main/post-install/) for detailed information.
 
 ### Recommendations
 
 The following changes in `/opt/etc/pihole/pihole.toml` are recommended:
 
 ```toml
-# Disable query logging to pihole.log file to reduce the writes
+# Disable query logging to pihole.log file to reduce the writes to storage drive
 [dns]
   queryLogging = false
 
@@ -83,6 +91,10 @@ The following changes in `/opt/etc/pihole/pihole.toml` are recommended:
 # Reduce the maximum number of threads for the webserver to reduce memory usage
 [webserver]
   threads = 10
+
+[misc]
+  # Do not change the priority of the process as it may deprioritize system services
+  nice = -999
 ```
 
 ## Support
@@ -116,6 +128,10 @@ Pi-hole comes with NTP server and time synchronization feature enabled by defaul
 /opt/bin/pihole-FTL --config ntp.sync.active false
 ```
 
-### `pi.hole` domain not opening Pi-hole's web UI
+### `pi.hole` domain not opening Pi-hole's web interface
 
-Most embedded devices already run their web server on port 80 so you will not be able to use [pi.hole](http://pi.hole) to access Pi-hole's web UI, the solution for this is to [create a dedicated IP address for the Pi-hole's webserver to listen on](./Using-dedicated-IP-for-the-web-UI).
+Most embedded devices already run their web server on port 80 so you will not be able to use [pi.hole](http://pi.hole) to access Pi-hole's web interface, the solution for this is to [create a dedicated IP address for the Pi-hole's webserver to listen on](./Using-dedicated-IP-for-the-web-interface).
+
+### `dnsmasq warning: using interface X instead`
+
+This warning can be safely ignored as it only indicates that one of the interfaces is either virtual or labeled.  

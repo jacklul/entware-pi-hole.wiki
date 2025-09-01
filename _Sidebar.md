@@ -8,7 +8,7 @@
 
 ### Extras:
 
-- [Using dedicated IP for the web UI](./Using-dedicated-IP-for-the-web-UI)
+- [Using dedicated IP for the web interface](./Using-dedicated-IP-for-the-web-interface)
 - [Using Unbound as upstream DNS server](./Using-Unbound-as-upstream-DNS-server)
 
 <br/>

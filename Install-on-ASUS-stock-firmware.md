@@ -27,7 +27,7 @@ chmod +x /jffs/scripts/*.sh
 5. Add `pihole` user in **USB Application -> Servers Center -> Samba**.
 
 6. Install **Pi-hole** package: https://github.com/jacklul/entware-pi-hole/wiki#installation  
-    _During the installation a random password will be generated for the web UI, you can change it with `pihole setpassword` command later._
+    _During the installation a random password will be generated for the web interface, you can change it with `pihole setpassword` command later._
 
 7. Create `/jffs/scripts/dnsmasq.postconf`:
 
@@ -104,7 +104,7 @@ fi
 
 8. Make it executable - `chmod +x /jffs/scripts/dnsmasq.postconf`
 
-9. Create `/opt/etc/init.d/S95restart-dnsmasq`:  
+9. Create `/opt/etc/init.d/S99restart-dnsmasq`:  
     _If you decided to remove the IF condition in `dnsmasq.postconf` then you don't need this service script and can skip this step._
 
 ```sh
@@ -124,7 +124,7 @@ case "$1" in
 esac
 ```
 
-10. Make it executable - `chmod +x /opt/etc/init.d/S95restart-dnsmasq`
+10. Make it executable - `chmod +x /opt/etc/init.d/S99restart-dnsmasq`
 
 11. Edit `/opt/etc/pihole/pihole.toml` and modify:  
     _Change `192.168.1.0/24` to match your LAN network and `lan` to match your LAN domain name._
@@ -133,7 +133,7 @@ esac
 [dns]
   upstreams = [ 
     "1.1.1.1",  # As an example we are using Cloudflare DNS servers here
-    "1.0.0.1"   # This can be changed in the web UI -> Settings -> DNS
+    "1.0.0.1"   # This can also be set in the web interface -> Settings -> DNS
   ]
   port = 5053
   interface = "lo"
@@ -141,6 +141,15 @@ esac
   revServers = [
     "true,192.168.1.0/24,127.0.0.1#53,lan"
   ]
+
+# Disable NTP feature as it may conflict with firmware's NTP server and sync
+[ntp]
+  [ntp.ipv4]
+    active = false
+  [ntp.ipv6]
+    active = false
+  [ntp.sync]
+    active = false
 
 [webserver]
   port = "5080,5443s"
@@ -152,13 +161,10 @@ esac
   ]
 ```
 
-> [!NOTE]
-> **It is also recommended to apply settings from [this section](https://github.com/jacklul/entware-pi-hole/wiki#recommendations).**
-
-12. In your router's web UI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
+12. In your router's web GUI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
     You should also disable `Forward local domain queries to upstream DNS` in **WAN -> Internet Connection** as it can create a DNS loop with `dns.revServers` set.
 
-13.  Start everything up:
+13. Start everything up:
 
 ```sh
 /jffs/scripts/hotplug-event.sh start
@@ -170,6 +176,4 @@ service restart_dnsmasq
 /jffs/scripts/custom-configs.sh run
 ```
 
-14. Access **Pi-hole**'s web UI at `asusrouter.com:5080` or `asusrouter.com:5443`.
-
-To make [pi.hole](http://pi.hole) domain work, please see [this guide](./Using-dedicated-IP-for-the-web-UI).
+14. Access **Pi-hole**'s web interface at `asusrouter.com:5080` or `asusrouter.com:5443` and [proceed to configuration](https://github.com/jacklul/entware-pi-hole/wiki#configuration).
