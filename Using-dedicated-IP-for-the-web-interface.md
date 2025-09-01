@@ -8,7 +8,7 @@ In the following instructions replace `192.168.1.254` with the IP address you wi
 > You will have to do some research on your own if it doesn't work on your device.
 
 > [!NOTE]
-> On **ASUS** routers, you can use a different method instead of the one described in **step 1**:
+> On **ASUS** routers, you can use a different method instead of the script described in **step 1**:
 >
 > - on **stock firmware** - you can use `extra-ip.sh` script from [jacklul/asuswrt-scripts](https://github.com/jacklul/asuswrt-scripts) repository
 > - on **Asuswrt-Merlin** - you can create `/jffs/scripts/firewall-start` script:
