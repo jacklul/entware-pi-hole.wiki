@@ -70,4 +70,4 @@ esac
 
 4. **Pi-hole** should detect the changes in the config file and restart itself but in case it didn't run `/opt/etc/init.d/S65pihole-FTL restart`.
 
-5. Access the web interface at [pi.hole](http://pi.hole) or [192.168.1.254](http://192.168.1.254).
+5. Access the web interface at [pi.hole](http://pi.hole/admin) or [192.168.1.254](http://192.168.1.254/admin).
