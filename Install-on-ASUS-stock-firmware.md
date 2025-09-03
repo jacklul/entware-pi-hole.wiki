@@ -176,4 +176,4 @@ service restart_dnsmasq
 /jffs/scripts/custom-configs.sh run
 ```
 
-14. Access **Pi-hole**'s web interface at `asusrouter.com:5080` or `asusrouter.com:5443` and [proceed to configuration](https://github.com/jacklul/entware-pi-hole/wiki#configuration).
+14. Access **Pi-hole**'s web interface at [asusrouter.com:5080](http://asusrouter.com:5080/admin) or [asusrouter.com:5443](https://asusrouter.com:5443/admin)  and [proceed to configuration](https://github.com/jacklul/entware-pi-hole/wiki#configuration).
