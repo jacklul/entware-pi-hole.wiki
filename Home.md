@@ -109,7 +109,7 @@ Because how different each device can be I won't be able to help with every issu
 ### Ports conflict
 
 Pi-hole tries to bind on ports **53, 80 and 443** by default which may be in use by your device's firmware.  
-If `pihole-FTL` service fails to start check the log files in `/opt/var/log/pihole` to figure out which ports to change in `/opt/etc/pihole/pihole.toml`.
+If the service fails to start then check the log files in `/opt/var/log/pihole` to figure out which ports to change in `/opt/etc/pihole/pihole.toml`.
 
 Change the ports to something that will be less likely used:
 
@@ -120,7 +120,7 @@ Change the ports to something that will be less likely used:
 
 ### NTP sync conflict
 
-Pi-hole comes with NTP server and time synchronization feature enabled by default which <ins>may interfere with the one included in your device's firmware</ins>, the best solution is to disable those:
+Pi-hole comes with NTP server and time synchronization feature enabled by default which <ins>may interfere with your device's firmware</ins>, the best solution is to disable those:
 
 ```sh
 /opt/bin/pihole-FTL --config ntp.ipv4.active false
@@ -130,7 +130,8 @@ Pi-hole comes with NTP server and time synchronization feature enabled by defaul
 
 ### `pi.hole` domain not opening Pi-hole's web interface
 
-Most embedded devices already run their web server on port 80 so you will not be able to use [pi.hole](http://pi.hole) to access Pi-hole's web interface, the solution for this is to [create a dedicated IP address for the Pi-hole's webserver to listen on](./Using-dedicated-IP-for-the-web-interface).
+Most embedded devices already run their web server on port 80 so you will not be able to use [pi.hole](http://pi.hole) to access Pi-hole's web interface.  
+The solution for this is to [create a dedicated IP address for the Pi-hole's webserver to listen on](./Using-dedicated-IP-for-the-web-interface).
 
 ### `dnsmasq warning: using interface X instead`
 
