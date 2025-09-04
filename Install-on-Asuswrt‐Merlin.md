@@ -71,7 +71,7 @@ fi
 ```
 
 8. In your router's web GUI go to **LAN -> DHCP Server** section and make sure no custom DNS server is set.  
-    On the **WAN -> Internet Connection** page, make sure external DNS servers are set (or the option to obtain them from your ISP is enabled), and disable `Forward local domain queries to upstream DNS` to avoid DNS loops when dns.revServers is configured.
+    On the **WAN -> Internet Connection** page, make sure external DNS servers are set (or the option to obtain them from your ISP is enabled), and disable `Forward local domain queries to upstream DNS` to avoid potential DNS loop when `dns.revServers` is set.
 
 9. Restart **Dnsmasq** and start **Pi-hole** service:
 
