@@ -161,7 +161,7 @@ esac
   ]
 ```
 
-12. In your router's web GUI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
+12. In your router's web GUI go to **LAN -> DHCP Server** section and make sure no custom DNS server is set (DNS set on the **WAN** page should be external).  
     You should also disable `Forward local domain queries to upstream DNS` in **WAN -> Internet Connection** as it can create a DNS loop with `dns.revServers` set.
 
 13. Start everything up:
