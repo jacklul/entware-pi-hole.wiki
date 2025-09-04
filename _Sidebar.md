@@ -1,4 +1,4 @@
-## [Wiki Home](./Home)
+## [Pi-hole for Entware wiki](./Home)
 
 ### Device-specific installation:
 
