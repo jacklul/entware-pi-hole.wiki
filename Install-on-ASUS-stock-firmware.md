@@ -37,8 +37,6 @@ chmod +x /jffs/scripts/*.sh
 [ -z "$1" ] && exit 1
 
 # Make sure Pi-hole binary exists and the server is running on the expected port
-# This IF condition is optional, you can get rid of it if you wish but
-# until Pi-hole starts you might have no DNS resolution available
 if [ -f /opt/bin/pihole-FTL ] && netstat -tulnp | grep -Fq "127.0.0.1:5053"; then
     # Ignore WAN DNS settings
     sed '/^resolv-file=/ s/^/#/' -i "$1"
@@ -104,12 +102,11 @@ fi
 
 8. Make it executable - `chmod +x /jffs/scripts/dnsmasq.postconf`
 
-9. Create `/opt/etc/init.d/S99restart-dnsmasq`:  
-    _If you decided to remove the IF condition in `dnsmasq.postconf` then you don't need this service script and can skip this step._
+9. Create `/opt/etc/init.d/S99restart-dnsmasq`:
 
 ```sh
 #!/bin/sh
-# Restart Dnsmasq so that the changes from dnsmasq.postconf can apply
+# Restart firmware dnsmasq so that the changes from dnsmasq.postconf can apply
 
 case "$1" in
     start)
