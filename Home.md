@@ -35,7 +35,7 @@
 > Installing this package <ins>does not run the official installer</ins>, so a lot of things the installer would normally do are set to defaults or must be done manually.
 
 > [!NOTE]
-> For device or firmware specific guides please check the [sidebar](#user-content-device-specific-installation)!
+> For device or firmware specific guides please check the sidebar!
 
 ### Installing the package
 
