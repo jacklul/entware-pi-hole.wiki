@@ -62,9 +62,10 @@ _If the [default ports are taken](#ports-conflict) then the service will fail to
 
 ## Configuration
 
-After successfully starting the service and gaining access to the web interface go to `Settings -> DNS` section and configure your **upstream DNS servers** and **DNS domain settings**, there are also few more options there which depend on your preference.
+After successfully starting the service and gaining access to the web interface go to `Settings -> DNS` section and configure your **upstream DNS servers** and **DNS domain settings**, there are also a few more options there which depend on your preference.
 
-Please consult [official Pi-hole documentation](https://docs.pi-hole.net/main/post-install/) for detailed information.
+**Remember that you have to configure your devices to use the Pi-hole as their DNS server.**  
+Please consult [official Pi-hole documentation](https://docs.pi-hole.net/main/post-install/) for more information.
 
 ### Recommendations
 
