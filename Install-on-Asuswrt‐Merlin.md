@@ -33,7 +33,9 @@ if ! head -n 1 "$resolvconf" | grep -q "^nameserver 127.0.0.1"; then
 fi
 ```
 
-6. Edit `/opt/etc/pihole/pihole.toml` and modify:  
+6. Make it executable - `chmod +x /jffs/scripts/dnsmasq.postconf`
+
+7. Edit `/opt/etc/pihole/pihole.toml` and modify:  
     _Change `192.168.1.0/24` to match your LAN network and `lan` to match your LAN domain name._
 
 ```toml
@@ -62,10 +64,10 @@ fi
   port = "5080,5443s"
 ```
 
-7. In your router's web GUI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
-    You should also disable `Forward local domain queries to upstream DNS` in **WAN -> Internet Connection** as it can create a DNS loop `dns.revServers` set.
+8. In your router's web GUI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
+    You should also disable `Forward local domain queries to upstream DNS` in **WAN -> Internet Connection** as it can create a DNS loop with `dns.revServers` set.
 
-8. Restart **Dnsmasq** and start **Pi-hole** service:
+9. Restart **Dnsmasq** and start **Pi-hole** service:
 
 ```sh
 service restart_dnsmasq
@@ -75,4 +77,5 @@ service restart_dnsmasq
 > [!NOTE]
 > It is possible that you will see **"dnsmasq warning: using interface lo instead"** in Pi-hole's web interface and `FTL.log` - it can be safely ignored as it only indicates that one of the interfaces is either virtual or labeled.  
 > In this particular case it will be caused by **lo:0** interface created by ASUS firmware.
-9. Access **Pi-hole**'s web interface at [asusrouter.com:5080](http://asusrouter.com:5080/admin) or [asusrouter.com:5443](https://asusrouter.com:5443/admin)  and [proceed to configuration](https://github.com/jacklul/entware-pi-hole/wiki#configuration).
+
+10. Access **Pi-hole**'s web interface at [asusrouter.com:5080](http://asusrouter.com:5080/admin) or [asusrouter.com:5443](https://asusrouter.com:5443/admin)  and [proceed to configuration](https://github.com/jacklul/entware-pi-hole/wiki#configuration).
