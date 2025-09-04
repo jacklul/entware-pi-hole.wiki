@@ -6,6 +6,8 @@
 
 - [Requirements](#requirements)
 - [Installation](#installation)
+  - [Installing the package](#installing-the-package)
+  - [Launching the service](#launching-the-service)
 - [Configuration](#configuration)
   - [Recommendations](#recommendations)
 - [Support](#support)
@@ -33,7 +35,9 @@
 > Installing this package <ins>does not run the official installer</ins>, so a lot of things the installer would normally do are set to defaults or must be done manually.
 
 > [!NOTE]
-> For device and firmware specific guides please check the sidebar!
+> For device or firmware specific guides please check the [sidebar](#user-content-pi-hole-for-entware-wiki)!
+
+### Installing the package
 
 1. Install Entware first - check [their wiki](https://github.com/Entware/Entware/wiki) for instructions
 
@@ -52,12 +56,15 @@ src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
 
 3. Install the package: `opkg update && opkg install pi-hole`
 
-4. Add `pihole` system user, preferably without a shell.  
-   **There is no universal way to do this so you will have to figure it out.**
-    - This can be as simple as `useradd --system --no-create-home --shell /usr/sbin/nologin pihole` but on most embedded devices this will not persist after a reboot.
-    - As a fallback, the init script will start the service as the user `nobody`, please note that this not an officially supported method and some issues may occur.
+### Launching the service
 
-**To start the Pi-hole service run: `/opt/etc/init.d/S65pihole-FTL start`**  
+> [!IMPORTANT]
+> Pi-hole expects `pihole` user to be available in the system, it should be added as system user without a shell.  
+> Unfortunately, there is no universal way to do this that will work on every device so you will have to do some research.  
+> As a fallback, the provided init.d script can start the service as the user `nobody` or even `root` but please note that <ins>this not an officially supported method and some issues may occur</ins>.
+
+**To start the Pi-hole service run: `/opt/etc/init.d/S65pihole-FTL start`**
+
 _If the [default ports are taken](#ports-conflict) then the service will fail to start._
 
 ## Configuration
@@ -68,6 +75,9 @@ After successfully starting the service and gaining access to the web interface 
 Please consult [official Pi-hole documentation](https://docs.pi-hole.net/main/post-install/) for more information.
 
 ### Recommendations
+
+> [!NOTE]
+> Since version [`2025.09.04-1`](https://github.com/jacklul/entware-pi-hole/releases/tag/2025.09.04-1) these changes are applied automatically for fresh installs.
 
 The following changes in `/opt/etc/pihole/pihole.toml` are recommended:
 
