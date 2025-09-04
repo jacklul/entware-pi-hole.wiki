@@ -26,7 +26,7 @@ chmod +x /jffs/scripts/*.sh
 
 5. Add `pihole` user in **USB Application -> Servers Center -> Samba**.
 
-6. Install **Pi-hole** package: https://github.com/jacklul/entware-pi-hole/wiki#installing-the-package
+6. Install **Pi-hole** package: https://github.com/jacklul/entware-pi-hole/wiki#installing-the-package  
     _During the installation a random password will be generated for the web interface, you can change it with `pihole setpassword` command later._
 
 7. Create `/jffs/scripts/dnsmasq.postconf`:
