@@ -77,7 +77,7 @@ Please consult [official Pi-hole documentation](https://docs.pi-hole.net/main/po
 ### Recommendations
 
 > [!NOTE]
-> Since version [`2025.09.04-1`](https://github.com/jacklul/entware-pi-hole/releases/tag/2025.09.04-1) these changes are applied automatically for fresh installs.
+> Since version [`2025.09.04-1`](https://github.com/jacklul/entware-pi-hole/releases/tag/2025.09.04-1) these changes are applied automatically for new installs (missing `pihole.toml`).
 
 The following changes in `/opt/etc/pihole/pihole.toml` are recommended:
 
