@@ -23,6 +23,12 @@ if ! grep -q "^port=8053" "$1"; then
     sed "/^user=/a port=8053" -i "$1"
 fi
 
+# Force firmware dnsmasq to advertise itself as DNS server via DHCP
+if ! grep -q "^dhcp-option=lan,6,0.0.0.0" "$1"; then
+    sed '/^dhcp-option=lan,6,/ s/^/#/' -i "$1"
+    sed "/^user=/a dhcp-option=lan,6,0.0.0.0" -i "$1"
+fi
+
 # Make sure system uses Pi-hole for DNS requests
 # This is optional, you can skip it if you don't want software
 # and addons installed on the router to query Pi-hole
@@ -64,7 +70,7 @@ fi
   port = "5080,5443s"
 ```
 
-8. In your router's web GUI go to **LAN -> DHCP Server** and make sure `Advertise router's IP in addition to user-specified DNS` is turned on and no other DNS server is set in that section (DNS set on the **WAN** page should be external).  
+8. In your router's web GUI go to **LAN -> DHCP Server** section and make sure no custom DNS server is set (DNS set on the **WAN** page should be external).  
     You should also disable `Forward local domain queries to upstream DNS` in **WAN -> Internet Connection** as it can create a DNS loop with `dns.revServers` set.
 
 9. Restart **Dnsmasq** and start **Pi-hole** service:
