@@ -1,9 +1,9 @@
 **This guide will configure Pi-hole to replace the firmware's DNS resolver.**
 
-1. Install **Entware**: https://github.com/Entware/Entware/wiki/Install-on-Asuswrt-Merlin-firmware
+1. Install **Entware** through [AMTM](https://diversion.ch/amtm.html) by [following the instructions on this wiki page](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Entware).
 
 2. Add `pihole` user in **USB Application -> Servers Center -> Samba**.  
-_Alternatively, you could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` ([look here for help](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Custom-config-files))._
+_Alternatively, you could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` ([look here](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Custom-config-files))._
 
 3. Install **Pi-hole** package by [following the instructions on the main wiki page](https://github.com/jacklul/entware-pi-hole/wiki#installing-the-package).  
     _During the installation a random password will be generated for the web interface, you can change it with `pihole setpassword` command later._
