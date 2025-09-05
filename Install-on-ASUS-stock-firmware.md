@@ -1,18 +1,13 @@
 **This guide will configure the firmware’s DNS resolver to forward queries to Pi-hole.**  
 **This method utilizes scripts from [jacklul/asuswrt-scripts](https://github.com/jacklul/asuswrt-scripts) repository.**  
 
-1. Install main startup script: https://github.com/jacklul/asuswrt-scripts#installation   
+1. Install the main script by [following the instructions in the jacklul/asuswrt-scripts repository](https://github.com/jacklul/asuswrt-scripts#installation).  
 **Read the warning carefully and apply [mentioned workaround](https://github.com/jacklul/asuswrt-scripts/tree/master/asusware-usbmount) when needed.**
 
-2. Install required scripts:
+1. Install required scripts (`entware, custom-configs, service-event, hotplug-event`):
 
 ```sh
-# hotplug-event.sh and service-event.sh are optional but they improve reliability of the setup
-curl -fsSL "https://raw.githubusercontent.com/jacklul/asuswrt-scripts/master/scripts/entware.sh" -o /jffs/scripts/entware.sh
-curl -fsSL "https://raw.githubusercontent.com/jacklul/asuswrt-scripts/master/scripts/custom-configs.sh" -o /jffs/scripts/custom-configs.sh
-curl -fsSL "https://raw.githubusercontent.com/jacklul/asuswrt-scripts/master/scripts/hotplug-event.sh" -o /jffs/scripts/hotplug-event.sh
-curl -fsSL "https://raw.githubusercontent.com/jacklul/asuswrt-scripts/master/scripts/service-event.sh" -o /jffs/scripts/service-event.sh
-chmod +x /jffs/scripts/*.sh
+/jffs/scripts/jas.sh install entware custom-configs service-event hotplug-event
 ```
 
 3. Plug your USB storage to your router if you didn't already.
@@ -20,13 +15,15 @@ chmod +x /jffs/scripts/*.sh
 4. Install **Entware**:
 
 ```sh
-/jffs/scripts/entware.sh install /tmp/mnt/sda
-# replace /tmp/mnt/sda with the actual path to your mounted storage!
+/jffs/scripts/jas.sh entware install
+# If your storage is not detected, you will have to provide it as an argument:
+/jffs/scripts/jas.sh entware install /tmp/mnt/sda1
+# replace /tmp/mnt/sda1 with the actual path to your mounted storage
 ```
 
 5. Add `pihole` user in **USB Application -> Servers Center -> Samba**.
 
-6. Install **Pi-hole** package [by following instructions on the main wiki page](https://github.com/jacklul/entware-pi-hole/wiki#installing-the-package).  
+6. Install **Pi-hole** package by [following the instructions on the main wiki page](https://github.com/jacklul/entware-pi-hole/wiki#installing-the-package).  
     _During the installation a random password will be generated for the web interface, you can change it with `pihole setpassword` command later._
 
 7. Create `/jffs/scripts/dnsmasq.postconf`:
@@ -164,13 +161,9 @@ esac
 13. Start everything up:
 
 ```sh
-/jffs/scripts/hotplug-event.sh start
-/jffs/scripts/service-event.sh start
-/jffs/scripts/custom-configs.sh start
+/jffs/scripts/jas.sh start
 /opt/etc/init.d/S65pihole-FTL start
-# wait for like 10 seconds to let the pihole-FTL fully start
-service restart_dnsmasq
-/jffs/scripts/custom-configs.sh run
+/opt/etc/init.d/S99restart-dnsmasq start
 ```
 
 14. Access **Pi-hole**'s web interface at [asusrouter.com:5080](http://asusrouter.com:5080/admin) or [asusrouter.com:5443](https://asusrouter.com:5443/admin)  and [proceed to configuration](https://github.com/jacklul/entware-pi-hole/wiki#configuration).

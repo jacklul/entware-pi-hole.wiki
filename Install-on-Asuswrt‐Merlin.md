@@ -5,7 +5,7 @@
 2. Add `pihole` user in **USB Application -> Servers Center -> Samba**.  
 _Alternatively, you could also use `/jffs/configs/passwd.add` and `/jffs/configs/group.add` ([look here for help](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Custom-config-files))._
 
-3. Install **Pi-hole** package [by following instructions on the main wiki page](https://github.com/jacklul/entware-pi-hole/wiki#installing-the-package).  
+3. Install **Pi-hole** package by [following the instructions on the main wiki page](https://github.com/jacklul/entware-pi-hole/wiki#installing-the-package).  
     _During the installation a random password will be generated for the web interface, you can change it with `pihole setpassword` command later._
 
 4. Enable custom scripts by turning on `Enable JFFS custom scripts and configs` in **Administration -> System**.
