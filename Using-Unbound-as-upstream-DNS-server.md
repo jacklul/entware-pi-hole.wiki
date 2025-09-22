@@ -19,7 +19,8 @@ server:
     # 1 - basic operational information (default)
     verbosity: 0
 
-    # Chroot jail the process, make sure to run the following command:
+    # Run as unprivileged user in a different working directory
+    # Also chroot jail the process, make sure to run the following command:
     #  chmod 755 /opt/var/lib/unbound && chown -R nobody:nobody /opt/var/lib/unbound
     username: "nobody"
     directory: "/opt/var/lib/unbound"
