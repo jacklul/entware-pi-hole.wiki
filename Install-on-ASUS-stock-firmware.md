@@ -76,8 +76,8 @@ if [ -f /opt/bin/pihole-FTL ] && netstat -tulnp | grep -Fq "127.0.0.1:5053"; the
 EOF
 
             /opt/bin/pihole-FTL --config dns.hosts | tr -d '[]' | tr ',' '\n' | \
-                sed -E 's/ *([0-9.]+) ([a-z0-9.-]+)/address=\/\2\/\1/' | \
-                    grep -F ".$local_domain/" >> "$1"
+                sed -E 's/ *([0-9.]+) ([a-z0-9.-]+)/host-record=\2,\1/' | \
+                    grep -F ".$local_domain," >> "$1"
         fi
     fi
 
