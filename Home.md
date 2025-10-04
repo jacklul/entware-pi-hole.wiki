@@ -153,4 +153,4 @@ This warning can be safely ignored as it only indicates that one of the interfac
 
 This error might show in syslog - could be a bug in the kernel, mptcp module or caused by Pi-hole FTL.  
 To get rid of this message spam you will have to disable MPTCP (`echo 0 > /proc/sys/net/mptcp/mptcp_enabled`).  
-Disabling MPTCP might impact processes using this feature, so be careful.
+Do not disable this if you're using any kind of link aggregation as it will break it.
