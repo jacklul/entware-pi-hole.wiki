@@ -66,14 +66,15 @@ src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
 
 **To start the Pi-hole service run: `/opt/etc/init.d/S65pihole-FTL start`**
 
-_If the [default ports are taken](#ports-conflict) then the service will fail to start._
+> [!WARNING]
+> If the [default ports are taken](#ports-conflict) then the service will fail to start!
 
 ## Configuration
 
 After successfully starting the service and gaining access to the web interface go to `Settings -> DNS` section and configure your **upstream DNS servers** and **DNS domain settings**, there are also a few more options there which depend on your preference.
 
 **Remember that you have to configure your devices to use the Pi-hole as their DNS server.**  
-Please consult [official Pi-hole documentation](https://docs.pi-hole.net/main/post-install/) for more information.
+Please consult [the official Pi-hole documentation](https://docs.pi-hole.net/main/post-install/) for more information.
 
 ### Recommendations
 
