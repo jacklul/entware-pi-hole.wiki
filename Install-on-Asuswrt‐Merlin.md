@@ -42,7 +42,7 @@ fi
 6. Make it executable - `chmod +x /jffs/scripts/dnsmasq.postconf`
 
 7. Edit `/opt/etc/pihole/pihole.toml` and modify:  
-    _Change `192.168.1.0/24` to match your LAN network and `lan` to match your LAN domain name._
+    _Change `192.168.1.0/24` to match your LAN network and `lan` to match your LAN domain name._  
     _If the device you're installing on is not your DHCP server you will also have to replace `127.0.0.1#8053` with your DHCP server IP._
 
 ```toml
