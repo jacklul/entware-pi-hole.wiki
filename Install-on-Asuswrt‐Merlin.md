@@ -18,6 +18,7 @@ _Alternatively, you could also use `/jffs/configs/passwd.add` and `/jffs/configs
 [ -z "$1" ] && exit 1
 
 # Make firmware Dnsmasq listen for DNS on non-default port (we need it for the reverse lookups)
+# If this device is not a DHCP server then you may replace 8053 with 0 to disable Dnsmasq's DNS server
 if ! grep -q "^port=8053" "$1"; then
     sed '/^port=/ s/^/#/' -i "$1"
     sed "/^user=/a port=8053" -i "$1"
