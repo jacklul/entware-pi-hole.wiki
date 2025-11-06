@@ -60,7 +60,7 @@ src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
 ### Launching the service
 
 > [!IMPORTANT]
-> Pi-hole expects `pihole` user to be available in the system, it should be added as a system user without a shell.  
+> Pi-hole expects `pihole` user to be available in the system (`/etc/passwd`), it should be added as a system user without a shell.  
 > Unfortunately, there is no universal way to do this that will work on every device so you will have to do some research.  
 > As a fallback, the provided init.d script can start the service as the user `nobody` or even `root` but please note that <ins>this not an officially supported method and some issues may occur</ins>.
 
