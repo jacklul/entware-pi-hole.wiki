@@ -57,6 +57,9 @@ src/gz pi-hole https://jacklul.github.io/entware-pi-hole/[architecture]
 
 3. Install the package: `opkg update && opkg install pi-hole`
 
+> [!NOTE]
+> If OPKG fails to fetch from the repository due to wget error - install required packages to support HTTPS repositories - `opkg install wget-ssl ca-certificates`.
+
 ### Launching the service
 
 > [!IMPORTANT]
