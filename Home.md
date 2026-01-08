@@ -79,6 +79,9 @@ After successfully starting the service and gaining access to the web interface 
 **Remember that you have to configure your devices to use the Pi-hole as their DNS server.**  
 Please consult [the official Pi-hole documentation](https://docs.pi-hole.net/main/post-install/) for more information.
 
+> [!IMPORTANT]
+> Do not try to use Teleporter backup created on a non-Entware variant of Pi-hole - it will not work correctly.
+
 ### Recommendations
 
 > [!NOTE]
