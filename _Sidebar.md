@@ -10,5 +10,6 @@
 
 - [Using dedicated IP for the web interface](./Using-dedicated-IP-for-the-web-interface)
 - [Using Unbound as upstream DNS server](./Using-Unbound-as-upstream-DNS-server)
+- [Debugging crashes](./Debugging-using-gdb)
 
 <br/>
