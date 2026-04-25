@@ -10,6 +10,7 @@
   - [Launching the service](#launching-the-service)
 - [Configuration](#configuration)
   - [Recommendations](#recommendations)
+- [Updating](#updating)
 - [Support](#support)
 - [Potential issues](#potential-issues)
   - [Ports conflict](#ports-conflict)
@@ -115,6 +116,11 @@ The following changes in `/opt/etc/pihole/pihole.toml` are recommended:
   # Do not change the priority of the process as it may deprioritize system services
   nice = -999
 ```
+
+## Updating
+
+Updates are delivered through OPKG - run `opkg update && opkg install pi-hole`.  
+You can also use `pihole -up` which will run the command above.
 
 ## Support
 
