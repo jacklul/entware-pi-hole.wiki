@@ -6,20 +6,20 @@
 
 1. Install required scripts (`entware, custom-configs, service-event, hotplug-event`):
 
-    ```sh
-    /jffs/scripts/jas.sh install entware custom-configs service-event hotplug-event
-    ```
+```sh
+/jffs/scripts/jas.sh install entware custom-configs service-event hotplug-event
+```
 
 3. Plug your USB storage to your router if you didn't already.
 
 4. Install **Entware**:
 
-    ```sh
-    /jffs/scripts/jas.sh entware install
-    # If your storage is not detected, you will have to provide it as an argument:
-    /jffs/scripts/jas.sh entware install /tmp/mnt/sda1
-    # replace /tmp/mnt/sda1 with the actual path to your mounted storage
-    ```
+```sh
+/jffs/scripts/jas.sh entware install
+# If your storage is not detected, you will have to provide it as an argument:
+/jffs/scripts/jas.sh entware install /tmp/mnt/sda1
+# replace /tmp/mnt/sda1 with the actual path to your mounted storage
+```
 
 5. Add `pihole` user using one of these methods:
     - Add it in **USB Application -> Servers Center -> Samba**
@@ -38,7 +38,7 @@
         pihole:x:1501:
         ```
 
-        </details>
+        </details><br>
 
 6. Install **Pi-hole** package by [following the instructions on the main wiki page](https://github.com/jacklul/entware-pi-hole/wiki#installing-the-package).  
     _During the installation a random password will be generated for the web interface, you can change it with `pihole setpassword` command later._
@@ -178,10 +178,10 @@ esac
 
 13. Start everything up:
 
-    ```sh
-    /jffs/scripts/jas.sh start
-    /opt/etc/init.d/S65pihole-FTL start
-    /opt/etc/init.d/S99restart-dnsmasq start
-    ```
+```sh
+/jffs/scripts/jas.sh start
+/opt/etc/init.d/S65pihole-FTL start
+/opt/etc/init.d/S99restart-dnsmasq start
+```
 
 14. Access **Pi-hole**'s web interface at [asusrouter.com:5080](http://asusrouter.com:5080/admin) or [asusrouter.com:5443](https://asusrouter.com:5443/admin)  and [proceed to configuration](https://github.com/jacklul/entware-pi-hole/wiki#configuration).
