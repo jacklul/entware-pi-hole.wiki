@@ -125,7 +125,7 @@ You can also use `pihole -up` which will run the command above.
 ## Support
 
 - [Issue tracker](https://github.com/jacklul/entware-pi-hole/issues)
-- [SNBForums thread](https://www.snbforums.com/threads/pi-hole-directly-on-the-router-yes.90719/) (mainly for ASUS routers)
+- [SNBForums thread](https://www.snbforums.com/threads/pi-hole-directly-on-the-router-yes.90719/) (for ASUS routers)
 
 Because how different each device can be I won't be able to help with every issue that can be device-specific but feel free to report them anyway.
 
