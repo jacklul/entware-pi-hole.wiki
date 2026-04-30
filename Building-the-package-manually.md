@@ -2,19 +2,19 @@ The package was designed to build through [Github Actions](https://github.com/fe
 
 ```bash
 # Fetch repositories
-./scripts/dev.sh development # ...or master / other branch
+./scripts/dev.sh development # ...or any other branch
 
 # Prepare pi-hole/pi-hole
-./scripts/patch.sh core dev/core
-./scripts/version.sh dev/core
+./scripts/patch.sh core
+./scripts/version.sh core
 
 # Prepare pi-hole/web
-./scripts/patch.sh web dev/web
-./scripts/version.sh dev/web
+./scripts/patch.sh web
+./scripts/version.sh web
 
 # Prepare pi-hole/FTL
-./scripts/patch.sh FTL dev/FTL
-./scripts/version.sh dev/FTL
+./scripts/patch.sh FTL
+./scripts/version.sh FTL
 
 # Compile FTL
 # For full instructions check the official repository
