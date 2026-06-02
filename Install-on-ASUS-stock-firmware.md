@@ -103,6 +103,12 @@ EOF
         logger -t "$(basename "$0")" "Warning: DNS loop configuration detected - 'Forward local domain queries' is enabled in the router settings while Pi-hole uses the router for reverse lookups!"
     fi
 
+    # Force firmware dnsmasq to advertise itself as DNS server via DHCP
+    if ! grep -q "^dhcp-option=lan,6,0.0.0.0" "$1"; then
+        sed '/^dhcp-option=lan,6,/ s/^/#/' -i "$1"
+        sed "/^user=/a dhcp-option=lan,6,0.0.0.0" -i "$1"
+    fi
+
     # Make sure system uses Pi-hole for DNS requests
     # This is optional, you can skip it if you don't want
     # software installed on the router to query Pi-hole
