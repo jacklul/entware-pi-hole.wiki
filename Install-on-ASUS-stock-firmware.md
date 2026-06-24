@@ -187,7 +187,7 @@ esac
 ```sh
 /jffs/scripts/jas.sh start
 /opt/etc/init.d/S65pihole-FTL start
-/opt/etc/init.d/S99restart-dnsmasq start
+service restart_dnsmasq
 ```
 
 14. Access **Pi-hole**'s web interface at [asusrouter.com:5080](http://asusrouter.com:5080/admin) or [asusrouter.com:5443](https://asusrouter.com:5443/admin)  and [proceed to configuration](https://github.com/jacklul/entware-pi-hole/wiki#configuration).
