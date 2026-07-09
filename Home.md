@@ -23,7 +23,7 @@
 
 ## Requirements
 
-- [Entware](https://github.com/Entware/Entware) installed in [standard mode](https://github.com/Entware/Entware/wiki/Alternative-install-vs-standard)
+- [Entware](https://github.com/Entware/Entware) installed in [standard mode](https://github.com/Entware/Entware/wiki/Alternative-install-vs-standard) on a **Linux filesystem**
 - Your device's CPU must support one of these architectures: **AArch64, ARMv7, x86_64**
 - You will need around **100-150 MB** of free memory to run this
   - Around **50 MB** for the daemon and **50-100 MB** more to be able to update the gravity database
